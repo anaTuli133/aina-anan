@@ -1,5 +1,5 @@
 // Google Sheet e paste korar script (Extensions > Apps Script)
-const HEADERS = ['Date & Time', 'Full Name', 'Phone / Email', 'Side', 'Attending', 'Guests', 'Wishes'];
+const HEADERS = ['Date & Time', 'Full Name', 'Phone / Email', 'Side', 'Attending', 'Guests', 'Wishes', 'Kobul guess', 'Excited for'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -13,7 +13,7 @@ function doPost(e) {
       sh.appendRow(HEADERS);
       sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#8a4a60').setFontColor('#ffffff');
       sh.setFrozenRows(1);
-      sh.setColumnWidths(1, 1, 150); sh.setColumnWidths(2, 1, 200); sh.setColumnWidths(3, 1, 180); sh.setColumnWidths(4, 1, 170); sh.setColumnWidth(7, 400);
+      sh.setColumnWidths(1, 1, 150); sh.setColumnWidths(2, 1, 200); sh.setColumnWidths(3, 1, 180); sh.setColumnWidths(4, 1, 170); sh.setColumnWidth(7, 400); sh.setColumnWidth(8, 120); sh.setColumnWidth(9, 260);
       const sum = ss.insertSheet('Summary');
       sum.getRange('A1:B3').setValues([['Total replies', '=COUNTA(RSVP!B2:B)'], ['Attending (replies)', '=COUNTIF(RSVP!E2:E,"Yes")'], ['Total guests', '=SUM(RSVP!F2:F)']]);
       sum.setColumnWidth(1, 200);
@@ -21,7 +21,7 @@ function doPost(e) {
     const guests = d.guests === '5+' ? 5 : Number(d.guests) || 0;
     // leading ' keeps phone numbers like 017... from losing the zero
     const contact = d.contact ? "'" + d.contact : '';
-    sh.appendRow([d.time, d.name, contact, d.side, d.attending, guests, d.note]);
+    sh.appendRow([d.time, d.name, contact, d.side, d.attending, guests, d.note, d.guess || '', d.looking || '']);
     return ContentService.createTextOutput(JSON.stringify({ok: true})).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({ok: false, error: String(err)})).setMimeType(ContentService.MimeType.JSON);

@@ -58,40 +58,81 @@ function Music({on, setOn}) {
   </>;
 }
 
+const SIDES = [['Bride’s family / friend', 'Prova’s side'], ['Groom’s family / friend', 'Anan’s side']];
+const GUESS = [['Prova', 'Prova'], ['Anan', 'Anan'], ['Both', 'Both, the hall will shake']];
+const LOOKING = ['Seeing the couple', 'The dinner', 'Photos with everyone', 'Dua together', 'All of it'];
+const phoneOk = v => /^(\+?88)?01[3-9]\d{8}$/.test(v.replace(/[\s-]/g, ''));
+
 function Rsvp() {
-  const [f, setF] = useState({name:'', contact:'', side:'', attending:'', guests:'1', note:''});
+  const [f, setF] = useState({name:'', contact:'', side:'', attending:'', guests:1, guess:'', looking:[], note:''});
   const [state, setState] = useState(''), [error, setError] = useState('');
   const set = (k, v) => setF(p => ({...p, [k]: v}));
+  const toggle = v => setF(p => ({...p, looking: p.looking.includes(v) ? p.looking.filter(x => x !== v) : [...p.looking, v]}));
+  const yes = f.attending === 'Yes', first = f.name.trim().split(/\s+/)[0];
   async function send(e) {
     e.preventDefault();
-    if (!f.attending) return setError('Please tell us if you will attend.');
+    if (!phoneOk(f.contact)) return setError('Please enter a mobile number like 01XXXXXXXXX.');
+    if (!f.side) return setError('Please tell us whose side you are on.');
+    if (!f.attending) return setError('Please tell us if you will join us.');
     setState('sending'); setError('');
     try {
-      const r = await fetch('/api/rsvp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(f)});
+      const body = {...f, contact: f.contact.replace(/[\s-]/g, ''), guests: f.guests >= 5 ? '5+' : String(f.guests), looking: f.looking.join(', ')};
+      const r = await fetch('/api/rsvp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error);
       setState('done');
     } catch (err) { setState(''); setError(err.message || 'Could not send. Check your internet and try again.'); }
   }
-  if (state === 'done') return <div className="card thanks">
-    <h2>Thank you!</h2>
-    <p>{f.name}, {f.attending === 'Yes' ? 'we can’t wait to celebrate with you.' : 'we will miss you. Please keep us in your dua.'}</p>
-    <img src={pic('sleepy')} alt="The couple resting together"/>
+  if (state === 'done') return <div className="pass" role="status">
+    <div className="pass-top">
+      <p className="script">Thank you, {first}</p>
+      <p>{yes ? 'Your place is kept for you. We can’t wait to celebrate together.' : 'We will miss you very much. Please keep us in your dua.'}</p>
+    </div>
+    <div className="pass-bottom">
+      {yes ? <><span>Admit</span><b>{f.guests >= 5 ? '5+' : f.guests}</b><span>{f.guests === 1 ? 'guest' : 'guests'}</span>
+        <small>{c.dateText} · 7:00 PM<br/>{c.venue}, {c.area}</small></>
+        : <img src={pic('sleepy')} alt="The couple resting together"/>}
+    </div>
   </div>;
-  return <form className="card" onSubmit={send}>
-    <label>Full name<input required maxLength="80" value={f.name} onChange={e => set('name', e.target.value)}/></label>
-    <label>Phone or email<input maxLength="80" placeholder="Optional" value={f.contact} onChange={e => set('contact', e.target.value)}/></label>
-    <label>Your side<select required value={f.side} onChange={e => set('side', e.target.value)}>
-      <option value="">Choose one</option><option>Bride’s family / friend</option><option>Groom’s family / friend</option></select></label>
-    <fieldset><legend>Will you attend?</legend><div className="pills">
-      {[['Yes','Joyfully accept'],['No','Regretfully decline']].map(([v, t]) =>
-        <button type="button" key={v} aria-pressed={f.attending === v} onClick={() => set('attending', v)}>{t}</button>)}
+  return <form className="reply" onSubmit={send} noValidate>
+    <header className="reply-head">
+      <span className="star" aria-hidden="true">✦</span>
+      <p className="script">Will you join us?</p>
+      <p>Kindly reply, so we can keep a seat for you.</p>
+    </header>
+
+    <label className="line">Your name<input required maxLength="80" autoComplete="name" value={f.name} onChange={e => set('name', e.target.value)}/></label>
+    <label className="line">Mobile number<input required type="tel" inputMode="tel" autoComplete="tel" maxLength="16" placeholder="01XXXXXXXXX" value={f.contact} onChange={e => set('contact', e.target.value)}/></label>
+
+    <fieldset><legend>Whose side are you on?</legend><div className="chips">
+      {SIDES.map(([v, t]) => <button type="button" key={v} aria-pressed={f.side === v} onClick={() => set('side', v)}>{t}</button>)}
     </div></fieldset>
-    {f.attending !== 'No' && <fieldset><legend>Guests, including you</legend><div className="pills round">
-      {['1','2','3','4','5+'].map(n => <button type="button" key={n} aria-pressed={f.guests === n} onClick={() => set('guests', n)}>{n}</button>)}
-    </div></fieldset>}
-    <label>Wishes for the couple<textarea rows="3" maxLength="600" value={f.note} onChange={e => set('note', e.target.value)}/></label>
+
+    <fieldset><legend>Your reply</legend><div className="tiles">
+      <button type="button" aria-pressed={yes} onClick={() => set('attending', 'Yes')}><b>Joyfully accept</b><span>InshaAllah, I will be there</span></button>
+      <button type="button" aria-pressed={f.attending === 'No'} onClick={() => set('attending', 'No')}><b>Regretfully decline</b><span>With love and dua</span></button>
+    </div></fieldset>
+
+    {yes && <>
+      <fieldset><legend>How many seats should we keep? <em>(including you)</em></legend>
+        <div className="stepper">
+          <button type="button" aria-label="One fewer" disabled={f.guests <= 1} onClick={() => set('guests', f.guests - 1)}>−</button>
+          <output aria-live="polite"><b>{f.guests >= 5 ? '5+' : f.guests}</b><span className="seats" aria-hidden="true">{Array.from({length: f.guests}, (_, i) => <i key={i}/>)}</span></output>
+          <button type="button" aria-label="One more" disabled={f.guests >= 5} onClick={() => set('guests', f.guests + 1)}>+</button>
+        </div></fieldset>
+
+      <fieldset><legend>A little bet: who will say “Kobul” louder?</legend><div className="chips">
+        {GUESS.map(([v, t]) => <button type="button" key={v} aria-pressed={f.guess === v} onClick={() => set('guess', f.guess === v ? '' : v)}>{t}</button>)}
+      </div></fieldset>
+
+      <fieldset><legend>What are you most excited for? <em>(pick any)</em></legend><div className="chips">
+        {LOOKING.map(v => <button type="button" key={v} aria-pressed={f.looking.includes(v)} onClick={() => toggle(v)}>{v}</button>)}
+      </div></fieldset>
+    </>}
+
+    <label className="ruled">A dua, a memory, or advice for married life<textarea rows="4" maxLength="600" value={f.note} onChange={e => set('note', e.target.value)}/></label>
     {error && <p className="error" role="alert">{error}</p>}
-    <button className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send RSVP'}</button>
+    <button className="send" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send my reply'}</button>
+    <p className="fine">Every wish is read by the two of us.</p>
   </form>;
 }
 
@@ -137,7 +178,7 @@ function Cover({stage, onOpen, canvasRef, sealRef}) {
   return <div className={'cover' + (stage >= 1 ? ' burst' : '') + (stage >= 2 ? ' open' : '') + (stage >= 3 ? ' gone' : '')} inert={stage ? '' : undefined}>
     <Door side="l"/><Door side="r"/><div className="seam"/>
     <div className="welcome"><h2 className="script">Welcome</h2><p>Tap the seal to open our invitation</p></div>
-    <div className="seal-wrap"><button ref={sealRef} className="seal" onClick={onOpen} aria-label="Open the invitation"><span>A&amp;</span><span>A</span></button></div>
+    <div className="seal-wrap"><button ref={sealRef} className="seal" onClick={onOpen} aria-label="Open the invitation"><span>A &amp; A</span></button></div>
     <canvas ref={canvasRef} className="confetti" aria-hidden="true"/>
   </div>;
 }
@@ -171,9 +212,15 @@ function App() {
       <header>
         <nav>{['story','venue','gallery','rsvp'].map(x => <a key={x} href={'#' + x}>{x === 'rsvp' ? 'RSVP' : x[0].toUpperCase() + x.slice(1)}</a>)}</nav>
         <div className="hero">
-          <div>
+          <div className="invite">
+            <p className="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ</p>
+            <p className="trans">In the name of Allah, the Most Gracious, the Most Merciful</p>
             <p className="lead">Together with their families</p>
-            <h1 className="script">{c.bride}<em>&amp;</em>{c.groom}</h1>
+            <h1 className="pair" aria-label={`${c.bride} and ${c.groom}`}>
+              <span className="who"><span className="nm">{c.brideShort}</span><small>{c.brideParents}</small></span>
+              <span className="and" aria-hidden="true"><i>♥</i><b>AND</b></span>
+              <span className="who"><span className="nm">{c.groomShort}</span><small>{c.groomParents}</small></span>
+            </h1>
             <p className="lead">cordially invite you to celebrate their wedding</p>
             <p className="date">{c.dateText}</p>
             <Countdown/>
@@ -183,8 +230,8 @@ function App() {
       </header>
 
       <section className="couple">
-        <figure><div className="arch" style={{background: '#fdfaf3'}}><img src={pic('groom')} alt="The groom in an ivory sherwani"/></div><figcaption><span className="script">Anan</span>The groom</figcaption></figure>
-        <figure><div className="arch" style={{background: '#fff6ed'}}><img src={pic('bride')} alt="The bride holding white flowers"/></div><figcaption><span className="script">Prova</span>The bride</figcaption></figure>
+        <figure><div className="arch" style={{background: '#fdfaf3'}}><img src={pic('groom')} alt="The groom in an ivory sherwani"/></div><figcaption><span className="script">Anan</span>{c.groom}</figcaption></figure>
+        <figure><div className="arch" style={{background: '#fff6ed'}}><img src={pic('bride')} alt="The bride holding white flowers"/></div><figcaption><span className="script">Prova</span>{c.bride}</figcaption></figure>
       </section>
 
       <section id="story" className="story"><img loading="lazy" src={pic('our-story')} alt="Our story: Two hearts, one beautiful beginning"/></section>

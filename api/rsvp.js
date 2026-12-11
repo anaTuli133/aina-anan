@@ -9,9 +9,11 @@ export default async function handler(req, res) {
     name: text(b.name, 80), contact: text(b.contact, 80), side: text(b.side, 40),
     attending: b.attending === 'Yes' ? 'Yes' : 'No',
     guests: ['1', '2', '3', '4', '5+'].includes(b.guests) ? b.guests : '1',
-    note: text(b.note, 600)
+    note: text(b.note, 600),
+    guess: ['Prova', 'Anan', 'Both'].includes(b.guess) ? b.guess : '',
+    looking: text(b.looking, 160)
   };
-  if (row.attending === 'No') row.guests = '0';
+  if (row.attending === 'No') { row.guests = '0'; row.guess = ''; row.looking = ''; }
   if (!row.name || !row.side || !['Yes', 'No'].includes(b.attending))
     return res.status(400).json({error: 'Please add your name, side and whether you will attend.'});
   if (!process.env.SHEET_URL) return res.status(500).json({error: 'Server is not set up yet (SHEET_URL missing).'});

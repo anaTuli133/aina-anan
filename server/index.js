@@ -23,7 +23,7 @@ const load = async () => existsSync(jsonFile) ? JSON.parse(await fs.readFile(jso
 function workbook(rows) {
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet('RSVP', {views: [{state: 'frozen', ySplit: 1}]});
-  ws.columns = [['Date & Time','time',22],['Full Name','name',28],['Phone / Email','contact',26],['Side','side',22],['Attending','attending',12],['Guests','guests',10],['Wishes','note',60]]
+  ws.columns = [['Date & Time','time',22],['Full Name','name',28],['Phone / Email','contact',26],['Side','side',22],['Attending','attending',12],['Guests','guests',10],['Wishes','note',60],['Kobul guess','guess',14],['Excited for','looking',34]]
     .map(([header, key, width]) => ({header, key, width}));
   ws.addRows(rows);
   ws.getRow(1).font = {bold: true, color: {argb: 'FFFFFFFF'}};
@@ -44,9 +44,11 @@ app.post('/api/rsvp', (req, res) => {
     name: text(b.name, 80), contact: text(b.contact, 80), side: text(b.side, 40),
     attending: b.attending === 'Yes' ? 'Yes' : 'No',
     guests: ['1','2','3','4','5+'].includes(b.guests) ? b.guests : '1',
-    note: text(b.note, 600)
+    note: text(b.note, 600),
+    guess: ['Prova', 'Anan', 'Both'].includes(b.guess) ? b.guess : '',
+    looking: text(b.looking, 160)
   };
-  if (row.attending === 'No') row.guests = '0';
+  if (row.attending === 'No') { row.guests = '0'; row.guess = ''; row.looking = ''; }
   if (!row.name || !row.side || !['Yes','No'].includes(b.attending))
     return res.status(400).json({error: 'Please add your name, side and whether you will attend.'});
   queue = queue.then(async () => {

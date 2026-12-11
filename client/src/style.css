@@ -7,7 +7,6 @@ h2{font-size:clamp(2.2rem,6vw,3.4rem);text-align:center;margin-bottom:36px}h3{fo
 img{max-width:100%;display:block;height:auto}section{max-width:1080px;margin:auto;padding:72px 20px}
 nav{display:flex;justify-content:center;gap:28px;padding:20px}nav a{color:var(--plum);text-decoration:none}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;max-width:1100px;margin:auto;padding:30px 20px;text-align:center}
-h1.script{font-size:clamp(2.6rem,6vw,4.4rem);color:var(--gold)}h1 em{display:block;font-size:.6em;color:var(--plum)}
 .lead{font:italic 500 1.3rem 'Cormorant Garamond',serif}.date{font:600 1.6rem 'Cormorant Garamond',serif;color:var(--plum);margin:18px 0}
 .arch{border-radius:999px 999px 24px 24px;background:#fbf8f1;border:1px solid #d8bd84;outline:1px solid #d8bd84;outline-offset:9px;padding:70px 18px 24px;overflow:hidden}
 .arch img{margin:auto;mix-blend-mode:multiply;width:100%}
@@ -67,9 +66,73 @@ dialog img{max-height:76vh;margin:auto}dialog button{margin:10px 6px 0;border:0;
 .seal{flex:none;width:112px;height:112px;border-radius:50%;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.95;
   background:radial-gradient(circle at 35% 30%,#e7d9a0,#c9b66f 55%,#b39a50);color:#fffaf0;font:2.15rem Parisienne,cursive;cursor:pointer;
   box-shadow:0 0 0 6px #fffaf0aa,0 0 0 7px #e0c987,0 12px 30px #a67c3d55;animation:beat 2s infinite}
-.seal span+span{margin-left:.45em}
 .cover.burst .welcome,.cover.burst .seal-wrap{opacity:0;transform:scale(.85);pointer-events:none}.cover.burst .welcome{transform:none}
 @keyframes beat{50%{transform:scale(1.07)}}
 .confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dress b{color:#d4122b;font-weight:600}
 .story{display:block;max-width:640px}.story img{width:100%;margin:auto;border-radius:24px;box-shadow:0 20px 60px #6b2f4718}
+.seal{font-size:1.85rem;white-space:nowrap;line-height:1}
+
+
+/* ---------- Invitation header (hero) ---------- */
+.invite .bismillah{font:400 clamp(1.9rem,5vw,2.6rem)/1.9 Amiri,'Scheherazade New',serif;color:var(--plum)}
+.invite .trans{font:italic 500 1.05rem/1.5 'Cormorant Garamond',serif;max-width:330px;margin:0 auto 22px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px;margin:14px 0 18px;font-weight:400}
+.who{display:block}
+.nm{display:block;font:400 clamp(2.9rem,6.2vw,4.4rem)/1.15 'Great Vibes',cursive;color:var(--gold)}
+.who small{display:block;margin-top:6px;font:400 .66rem/1.7 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6d4a40;text-wrap:balance}
+.and{display:flex;flex-direction:column;align-items:center;gap:6px;align-self:stretch;justify-content:center;padding:0 14px;position:relative}
+.and::before,.and::after{content:"";flex:1;width:1px;background:#d8bd84}
+.and i{font-style:normal;color:var(--gold);font-size:.8rem}.and b{font:400 .8rem Jost,sans-serif;letter-spacing:.2em;color:var(--plum)}
+@media(max-width:420px){.pair{grid-template-columns:1fr;gap:4px}.and{flex-direction:row;padding:8px 0}.and::before,.and::after{width:auto;height:1px;flex:1;max-width:70px}.who small{max-width:280px;margin-inline:auto}}
+
+/* ---------- RSVP: paper reply card ---------- */
+#rsvp{padding-inline:14px}
+.reply{position:relative;max-width:600px;margin:0 auto;padding:clamp(92px,20vw,128px) clamp(20px,6vw,48px) 36px;
+  background:linear-gradient(#fffdf8,#fff8f3);border:1px solid #d8bd84;outline:1px solid #d8bd84;outline-offset:9px;
+  border-radius:50% 50% 28px 28px / 240px 240px 28px 28px;box-shadow:0 24px 70px #6b2f4720}
+.reply-head{position:absolute;top:clamp(40px,9vw,56px);left:0;right:0;text-align:center;padding:0 14%}
+.reply-head .star{color:var(--gold);font-size:.9rem}
+.reply-head .script{font:400 clamp(2rem,7vw,2.8rem)/1.1 'Great Vibes',cursive;color:var(--gold)}
+.reply-head p:last-child{font:italic 500 1rem/1.4 'Cormorant Garamond',serif;color:#6d4a40;margin-top:4px}
+.reply label,.reply legend{font:italic 600 1.12rem/1.3 'Cormorant Garamond',serif;color:var(--plum)}
+.reply legend em{font-weight:500;color:#8a6a62}
+.reply label.line input{margin-top:2px;padding:8px 2px;border:0;border-bottom:1.5px dotted #c9a24f;border-radius:0;background:transparent;font:400 1.05rem Jost,sans-serif;color:#42262f}
+.reply label.line input:focus{outline:0;border-bottom:1.5px solid var(--plum)}
+.reply input::placeholder{color:#b7a39a}
+.reply fieldset{margin-bottom:24px;min-width:0}.reply legend{margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:8px 16px;border:1px solid #dcc58f;border-radius:999px 999px 12px 12px;background:#fffdf9;font:400 .95rem Jost,sans-serif;color:#553844;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.chips button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles button{display:flex;flex-direction:column;gap:2px;padding:16px 10px 14px;border:1px solid #dcc58f;border-radius:999px 999px 16px 16px;background:#fffdf9;color:#553844;cursor:pointer;text-align:center;font:inherit;transition:background .2s,transform .2s}
+.tiles b{font:600 1.2rem/1.2 'Cormorant Garamond',serif;color:var(--plum)}.tiles span{font-size:.78rem;line-height:1.35}
+.tiles button[aria-pressed=true]{background:var(--plum);color:#fff;box-shadow:0 0 0 3px #fffdf8,0 0 0 4px var(--gold)}
+.tiles button[aria-pressed=true] b{color:#f3deb0}
+.stepper{display:flex;align-items:center;justify-content:center;gap:22px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid #dcc58f;background:#fffdf9;color:var(--plum);font:400 1.5rem/1 Jost,sans-serif;cursor:pointer}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper output{display:flex;flex-direction:column;align-items:center;min-width:110px}
+.stepper output b{font:600 2.2rem/1 'Cormorant Garamond',serif;color:var(--gold)}
+.seats{display:flex;gap:5px;margin-top:6px;height:16px}.seats i{width:11px;height:16px;border-radius:99px 99px 2px 2px;background:var(--gold);opacity:.75}
+.reply label.ruled{margin-bottom:22px}
+.reply textarea{margin-top:8px;padding:0 4px;border:0;border-radius:0;resize:vertical;min-height:130px;font:400 1rem/32px Jost,sans-serif;color:#42262f;
+  background:repeating-linear-gradient(transparent 0 31px,#e7d6ad 31px 32px)}
+.reply textarea:focus{outline:0}
+.reply .send{display:block;width:100%;padding:15px;border:0;border-radius:999px;background:var(--plum);color:#f8e8c4;font:400 1.9rem/1 'Great Vibes',cursive;
+  box-shadow:0 0 0 4px #fffdf8,0 0 0 5px var(--gold);cursor:pointer;transition:transform .2s}
+.reply .send:hover:not(:disabled){transform:translateY(-1px)}.reply .send:disabled{opacity:.6}
+.fine{text-align:center;margin-top:16px;font:italic 500 .95rem 'Cormorant Garamond',serif;color:#8a6a62}
+.reply .error{text-align:center;margin:0 0 14px}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}.tiles button{border-radius:999px}.reply{border-radius:50% 50% 24px 24px / 200px 200px 24px 24px}}
+
+/* ---------- RSVP: confirmation pass ---------- */
+.pass{max-width:420px;margin:0 auto;filter:drop-shadow(0 18px 30px #6b2f4722);animation:rise .7s cubic-bezier(.2,.8,.2,1)}
+.pass-top,.pass-bottom{background:#fffdf8;padding:30px 24px;text-align:center;border:1px solid #d8bd84}
+.pass-top{border-radius:26px 26px 0 0;border-bottom:0;-webkit-mask:radial-gradient(circle 12px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}
+.pass-bottom{border-radius:0 0 26px 26px;border-top:2px dashed #d8bd84;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 10px}
+.pass-top .script{font:400 2.6rem/1.2 'Great Vibes',cursive;color:var(--gold)}
+.pass-bottom span{font:italic 500 1.2rem 'Cormorant Garamond',serif}.pass-bottom b{font:600 3.2rem/1 'Cormorant Garamond',serif;color:var(--plum)}
+.pass-bottom small{flex-basis:100%;margin-top:10px;font:400 .85rem/1.6 Jost,sans-serif;letter-spacing:.06em}
+.pass-bottom img{border-radius:18px;margin:auto}
+@keyframes rise{from{opacity:0;transform:translateY(18px) rotate(-1.5deg)}}
