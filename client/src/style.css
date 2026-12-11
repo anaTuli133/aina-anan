@@ -72,3 +72,4 @@ dialog img{max-height:76vh;margin:auto}dialog button{margin:10px 6px 0;border:0;
 @keyframes beat{50%{transform:scale(1.07)}}
 .confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dress b{color:#d4122b;font-weight:600}
+.story{display:block;max-width:640px}.story img{width:100%;margin:auto;border-radius:24px;box-shadow:0 20px 60px #6b2f4718}

@@ -4,7 +4,7 @@ import c from './config.js';
 import './style.css';
 
 const pic = n => `/pictures/${n}.jpg`;
-const gallery = ['umbrella','happy-place','holding-hands','rain-dance','festive-split','movie-night','sleepy','portraits','sweet-look','together','floral-circles'];
+const gallery = ['umbrella','happy-place','rain-dance','festive-split','movie-night','sleepy','portraits','sweet-look','together','floral-circles'];
 const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${c.venue} ${c.area}`);
 
 function Countdown() {
@@ -187,10 +187,7 @@ function App() {
         <figure><div className="arch" style={{background: '#fff6ed'}}><img src={pic('bride')} alt="The bride holding white flowers"/></div><figcaption><span className="script">Prova</span>The bride</figcaption></figure>
       </section>
 
-      <section id="story" className="story">
-        <div className="polaroids"><img src={pic('sweet-look')} alt="The couple smiling at each other"/><img src={pic('holding-hands')} alt="Holding hands"/></div>
-        <div><h2>Our story</h2><p>{c.story}</p></div>
-      </section>
+      <section id="story" className="story"><img loading="lazy" src={pic('our-story')} alt="Our story: Two hearts, one beautiful beginning"/></section>
 
       <section id="venue">
         <h2>Venue and schedule</h2>
