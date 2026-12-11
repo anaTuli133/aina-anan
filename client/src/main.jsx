@@ -99,7 +99,7 @@ function Rsvp() {
       <p className="script">Will you join us?</p>
     </header>
 
-    <label className="line">Your name<input required maxLength="80" autoComplete="name" value={f.name} onChange={e => set('name', e.target.value)} /></label>
+    <label className="line">Your name<input required maxLength="70" autoComplete="name" value={f.name} onChange={e => set('name', e.target.value)} /></label>
     <label className="line">Mobile number<input required type="tel" inputMode="tel" autoComplete="tel" maxLength="16" placeholder="01XXXXXXXXX" value={f.contact} onChange={e => set('contact', e.target.value)} /></label>
 
     <fieldset><legend>Whose side are you on?</legend><div className="chips">
