@@ -95,9 +95,68 @@ function Rsvp() {
   </form>;
 }
 
+
+// ---------- Opening doors cover ----------
+const Lotus = ({style}) => <svg className="lotus" style={style} viewBox="0 0 100 150" aria-hidden="true">
+  <path d="M50 70V150" stroke="#e6d3a3" strokeWidth="1.2" fill="none"/>
+  <path d="M50 4C61 22 61 46 50 68C39 46 39 22 50 4Z" fill="#f6dce4" stroke="#c9a24f" strokeWidth="1.4"/>
+  <path d="M50 68C28 66 8 52 4 26C26 28 42 44 50 68Z" fill="#f6dce4" stroke="#c9a24f" strokeWidth="1.4"/>
+  <path d="M50 68C72 66 92 52 96 26C74 28 58 44 50 68Z" fill="#f6dce4" stroke="#c9a24f" strokeWidth="1.4"/>
+  <circle cx="50" cy="71" r="5" fill="#e2c27a" stroke="#c9a24f" strokeWidth="1.2"/>
+</svg>;
+const Door = ({side}) => <div className={'door ' + side}>
+  <div className="pill"><Lotus style={{top: '13%'}}/><Lotus style={{top: '62%'}}/></div>
+</div>;
+
+// confetti burst from the seal, keeps drifting while the doors open
+function confetti(canvas, ox, oy) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  const g = canvas.getContext('2d'); g.scale(dpr, dpr);
+  const cols = ['#e2c27a', '#c9a24f', '#f0b6c6', '#c9bdee', '#a9c9ae', '#f6dce4'];
+  const bits = Array.from({length: 110}, () => {
+    const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 7;
+    return {x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, w: 4 + Math.random() * 5, h: 3 + Math.random() * 4,
+      r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.random() * cols.length | 0], life: 0, max: 150 + Math.random() * 90};
+  });
+  let raf;
+  (function tick() {
+    g.clearRect(0, 0, W, H); let alive = 0;
+    for (const b of bits) {
+      if (b.life++ > b.max) continue; alive++;
+      b.vx *= .985; b.vy = b.vy * .985 + .13; b.x += b.vx + Math.sin(b.life / 14 + b.r) * .4; b.y += b.vy; b.r += b.vr;
+      g.save(); g.globalAlpha = Math.min(1, (b.max - b.life) / 40); g.translate(b.x, b.y); g.rotate(b.r);
+      g.fillStyle = b.c; g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); g.restore();
+    }
+    if (alive) raf = requestAnimationFrame(tick); else g.clearRect(0, 0, W, H);
+  })();
+  return () => cancelAnimationFrame(raf);
+}
+
+function Cover({stage, onOpen, canvasRef, sealRef}) {
+  return <div className={'cover' + (stage >= 1 ? ' burst' : '') + (stage >= 2 ? ' open' : '') + (stage >= 3 ? ' gone' : '')} inert={stage ? '' : undefined}>
+    <Door side="l"/><Door side="r"/><div className="seam"/>
+    <div className="welcome"><h2 className="script">Welcome</h2><p>Tap the seal to open our invitation</p></div>
+    <div className="seal-wrap"><button ref={sealRef} className="seal" onClick={onOpen} aria-label="Open the invitation"><span>A&amp;</span><span>A</span></button></div>
+    <canvas ref={canvasRef} className="confetti" aria-hidden="true"/>
+  </div>;
+}
+
 function App() {
-  const [open, setOpen] = useState(false), [music, setMusic] = useState(false), [zoom, setZoom] = useState(null);
-  const dlg = useRef();
+  const [stage, setStage] = useState(0), [music, setMusic] = useState(false), [zoom, setZoom] = useState(null);
+  const dlg = useRef(), canvasRef = useRef(), sealRef = useRef(), stopConfetti = useRef(), timers = useRef([]);
+  // 0 closed, 1 seal tapped + confetti, 2 doors swing open, 3 cover fades away
+  useEffect(() => { document.documentElement.style.overflow = stage < 3 ? 'hidden' : ''; }, [stage]);
+  useEffect(() => () => { timers.current.forEach(clearTimeout); stopConfetti.current?.(); }, []);
+  function openInvite() {
+    if (stage) return;
+    setStage(1); setMusic(true); playMusic(true); // music must start straight from the tap
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const r = sealRef.current.getBoundingClientRect();
+      stopConfetti.current = confetti(canvasRef.current, r.left + r.width / 2, r.top + r.height / 2);
+    }
+    timers.current = [setTimeout(() => setStage(2), 700), setTimeout(() => setStage(3), 2500)];
+  }
   useEffect(() => { if (zoom !== null) { if (!dlg.current.open) dlg.current.showModal(); } else dlg.current.close(); }, [zoom]);
   const move = d => setZoom(z => (z + d + gallery.length) % gallery.length);
 
@@ -105,15 +164,7 @@ function App() {
     <div className="petals" aria-hidden="true">{Array.from({length: 18}, (_, i) =>
       <i key={i} style={{left: `${(i*37)%100}%`, animationDelay: `${-i*1.3}s`, animationDuration: `${11 + i%6*2}s`}}/>)}</div>
 
-    <div className={'cover' + (open ? ' gone' : '')} inert={open ? '' : undefined}>
-      <div className="arch">
-        <p>You are invited to the wedding of</p>
-        <h2 className="script">Prova &amp; Anan</h2>
-        <img src={pic('proposal')} alt="Anan offering Prova a bouquet"/>
-        <button className="seal" onClick={() => { setOpen(true); setMusic(true); playMusic(true); }}>P&amp;A</button>
-        <p>Tap the seal to open</p>
-      </div>
-    </div>
+    <Cover stage={stage} onOpen={openInvite} canvasRef={canvasRef} sealRef={sealRef}/>
     <Music on={music} setOn={setMusic}/>
 
     <main>

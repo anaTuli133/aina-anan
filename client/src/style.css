@@ -35,11 +35,6 @@ input,select,textarea{display:block;width:100%;margin-top:6px;padding:13px;borde
 form .btn{width:100%}.error{color:#a3123a;margin-bottom:12px}.thanks{text-align:center}.thanks img{margin-top:20px;border-radius:20px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 footer{text-align:center;padding:40px 20px 90px}footer .script{font-size:3rem}
-.cover{position:fixed;inset:0;z-index:20;overflow:auto;display:flex;padding:30px 20px;text-align:center;background:linear-gradient(150deg,var(--blush),var(--lav),var(--sage));transition:opacity 1s,transform 1s,visibility 1s}
-.cover .arch{margin:auto;width:min(420px,100%);padding-top:60px}.cover h2{font-size:3.2rem;margin:0;color:var(--gold)}.cover img{width:min(300px,100%,42vh)}
-.cover.gone{opacity:0;transform:scale(1.15);visibility:hidden}
-.seal{width:84px;height:84px;margin:8px;border-radius:50%;border:4px double #f2d9a8;background:var(--plum);color:#fff;font:1.5rem Parisienne,cursive;cursor:pointer;box-shadow:0 8px 20px #6b2f4755;animation:beat 2s infinite}
-@keyframes beat{50%{transform:scale(1.08)}}
 .music{position:fixed;right:16px;bottom:16px;z-index:15;width:48px;height:48px;border-radius:50%;border:1px solid #d8bd84;background:#fffe;color:var(--plum);cursor:pointer}
 .petals{position:fixed;inset:0;z-index:25;pointer-events:none}.petals i{position:absolute;top:-20px;width:11px;height:15px;border-radius:100% 0 100% 0;background:#eea9ba;opacity:.6;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(70px,110vh) rotate(540deg)}}
@@ -52,3 +47,28 @@ dialog img{max-height:76vh;margin:auto}dialog button{margin:10px 6px 0;border:0;
 .couple .arch img{mix-blend-mode:normal}
 .invites a{width:min(420px,92%)}
 .yt-box{position:fixed;left:-9999px;top:0;width:200px;height:200px;overflow:hidden;opacity:0;pointer-events:none}
+
+/* Opening doors cover */
+.cover{position:fixed;inset:0;z-index:20;overflow:hidden;perspective:1600px;background:radial-gradient(ellipse at 50% 45%,#fbf1d2,#f3e3b6);transition:opacity 1s ease,visibility 1s}
+.cover.gone{opacity:0;visibility:hidden}
+.door{position:absolute;top:0;bottom:0;width:50.3%;background:#fff9ee;transition:transform 1.3s cubic-bezier(.66,0,.3,1);will-change:transform}
+.door.l{left:0;transform-origin:0 50%;background:linear-gradient(90deg,#f6e9cf,#fff9ee 14%,#fff9ee 80%,#f7ecd6)}
+.door.r{right:0;transform-origin:100% 50%;background:linear-gradient(270deg,#f6e9cf,#fff9ee 14%,#fff9ee 80%,#f7ecd6)}
+.cover.open .door.l{transform:rotateY(96deg)}.cover.open .door.r{transform:rotateY(-96deg)}
+.pill{position:absolute;top:4.6%;bottom:4.6%;left:50%;width:min(78%,380px);transform:translateX(-50%);border:1.5px solid #c9a24f;border-radius:999px}
+.pill::after{content:"";position:absolute;inset:14px;border:1px solid #e6d3a3;border-radius:999px}
+.lotus{position:absolute;left:50%;width:67%;transform:translateX(-50%);z-index:1}
+.seam{position:absolute;top:0;bottom:0;left:calc(50% - 1.5px);width:3px;background:linear-gradient(90deg,#c9a24f,#e7cf92,#c9a24f);transition:opacity .4s}
+.cover.open .seam{opacity:0}
+.welcome{position:absolute;top:24%;left:0;right:0;text-align:center;padding:0 16px;transition:opacity .45s}
+.cover h2{font-size:clamp(3.4rem,15vw,5.2rem);margin:0;color:#d7bd82;line-height:1.1;text-shadow:0 1px 0 #fff8}
+.welcome p{font:400 clamp(.62rem,2.6vw,.8rem) Jost,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b9a06a}
+.seal-wrap{position:absolute;top:54%;left:50%;width:0;height:0;display:flex;align-items:center;justify-content:center;transition:opacity .45s,transform .45s}
+.seal{flex:none;width:112px;height:112px;border-radius:50%;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.95;
+  background:radial-gradient(circle at 35% 30%,#e7d9a0,#c9b66f 55%,#b39a50);color:#fffaf0;font:2.15rem Parisienne,cursive;cursor:pointer;
+  box-shadow:0 0 0 6px #fffaf0aa,0 0 0 7px #e0c987,0 12px 30px #a67c3d55;animation:beat 2s infinite}
+.seal span+span{margin-left:.45em}
+.cover.burst .welcome,.cover.burst .seal-wrap{opacity:0;transform:scale(.85);pointer-events:none}.cover.burst .welcome{transform:none}
+@keyframes beat{50%{transform:scale(1.07)}}
+.confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dress b{color:#d4122b;font-weight:600}
