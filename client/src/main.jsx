@@ -97,7 +97,6 @@ function Rsvp() {
     <header className="reply-head">
       <span className="star" aria-hidden="true">✦</span>
       <p className="script">Will you join us?</p>
-      <p>Kindly reply, so we can keep a seat for you.</p>
     </header>
 
     <label className="line">Your name<input required maxLength="80" autoComplete="name" value={f.name} onChange={e => set('name', e.target.value)} /></label>
