@@ -203,7 +203,7 @@ function App() {
             <ol>{c.schedule.map(([t, h, d]) => <li key={h}><b>{t}</b><strong>{h}</strong><span>{d}</span></li>)}</ol></div>
         </div>
         <div className="card dress"><h3>A little dress code note</h3>
-          <p>To let the bride shine in her traditional attire, we kindly request our guests not to wear <b>red</b> (including crimson, scarlet or bright maroon). Pastels, emerald, navy, gold and beige are all lovely.</p>
+          <p>To let the bride shine in her traditional attire, we kindly request our guests <b>not to wear red</b> (including crimson, scarlet or bright maroon). Pastels, emerald, navy, gold and beige are all lovely.</p>
           <div className="dots">{['#f3c9d3','#d9cdef','#c5dcc9','#1f7a5a','#233a6b','#c9a14e','#e8d9bd'].map(x => <i key={x} style={{background: x}}/>)}</div></div>
       </section>
 
