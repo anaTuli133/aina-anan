@@ -97,7 +97,6 @@ function Rsvp() {
     <header className="reply-head">
       <span className="star" aria-hidden="true">✦</span>
       <p className="rh-title">Will you join us?</p>
-      <p className="rh-sub">Kindly reply, so we can keep a seat for you.</p>
     </header>
 
     <label className="line">Your name<input required maxLength="80" autoComplete="name" value={f.name} onChange={e => set('name', e.target.value)}/></label>
@@ -230,11 +229,11 @@ function App() {
       </header>
 
       <section className="couple">
-        <figure><div className="arch" style={{background: '#fdfaf3'}}><img src={pic('groom')} alt="The groom in an ivory sherwani"/></div><figcaption><span className="script">Anan</span>{c.groom}</figcaption></figure>
-        <figure><div className="arch" style={{background: '#fff6ed'}}><img src={pic('bride')} alt="The bride holding white flowers"/></div><figcaption><span className="script">Prova</span>{c.bride}</figcaption></figure>
+        <figure><div className="arch" style={{background: '#fdfaf3'}}><img src={pic('groom')} alt="The groom in an ivory sherwani"/></div><figcaption><span className="script">Anan</span>The groom</figcaption></figure>
+        <figure><div className="arch" style={{background: '#fff6ed'}}><img src={pic('bride')} alt="The bride holding white flowers"/></div><figcaption><span className="script">Prova</span>The bride</figcaption></figure>
       </section>
 
-      <section id="story" className="story"><img loading="lazy" src={pic('our-story')} alt="Our story: Two hearts, one beautiful beginning"/></section>
+      <section id="story" className="story"><h2>Our Story</h2><img loading="lazy" src={pic('our-story')} alt="Our story: Two hearts, one beautiful beginning"/></section>
 
       <section id="venue">
         <h2>Venue and schedule</h2>
