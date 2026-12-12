@@ -1,4 +1,4 @@
-# Prova weds Anan
+# Aina weds Anan
 
 ## Chalano (Node.js 18+ lagbe)
     npm install
@@ -8,7 +8,7 @@ Edit korar somoy: `npm run dev` (http://localhost:5173)
 
 ## RSVP Excel (sohoj bhabe)
 - Guest ra RSVP dile sob automatic `server/data/rsvp.xlsx` e save hoy (Excel e khulte pare).
-- Online theke nambate: browser e `apnar-site.com/admin` e jan, password din (default: `prova-anan-2027`), `Download Excel` chapun.
+- Online theke nambate: browser e `apnar-site.com/admin` e jan, password din (default: `aina-anan-2027`), `Download Excel` chapun.
 - Password bodlate: `server/index.js` er `KEY` line e bodlan, othoba host e `ADMIN_KEY` set korun.
 - Excel file PC te khola thakle notun RSVP Excel e dhukbe na, kintu data `rsvp.json` e safe thake; Excel bondho kore `/admin` theke abar download korle sob pabe.
 

@@ -1,7 +1,7 @@
 // Edit all wedding details here
 export default {
   bride: 'Fabbiha Tahsin Prova', groom: 'Khandoker Kafi Anan',
-  brideShort: 'Prova', groomShort: 'Anan',
+  brideShort: 'Aina', groomShort: 'Anan',
   brideParents: 'D/O Syed Prudha Akhter & Mrs. Farhana Akhter',
   groomParents: 'S/O Late Md. Emamur Rashid & Mrs. Gulshan Ara Zaman',
   date: '2027-01-03T19:00:00+06:00', dateText: 'Sunday, 3 January 2027',

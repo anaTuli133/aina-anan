@@ -12,7 +12,7 @@ const xlsxFile = path.join(dataDir, 'rsvp.xlsx');   // Excel copy
 // ===== Excel password (key) =====
 // Eta holo guest list download korar password. Nijer moto kore bodlan (shudhu english letter/number, space chara).
 // Host e ADMIN_KEY set korle seta-i use hobe.
-const KEY = process.env.ADMIN_KEY || 'prova-anan-2027';
+const KEY = process.env.ADMIN_KEY || 'aina-anan-2027';
 const PORT = process.env.PORT || 8000;
 
 const app = express();
@@ -45,7 +45,7 @@ app.post('/api/rsvp', (req, res) => {
     attending: b.attending === 'Yes' ? 'Yes' : 'No',
     guests: ['1','2','3','4','5+'].includes(b.guests) ? b.guests : '1',
     note: text(b.note, 600),
-    guess: ['Prova', 'Anan', 'Both'].includes(b.guess) ? b.guess : '',
+    guess: ['Aina', 'Anan', 'Both'].includes(b.guess) ? b.guess : '',
     looking: text(b.looking, 160)
   };
   if (row.attending === 'No') { row.guests = '0'; row.guess = ''; row.looking = ''; }
@@ -64,7 +64,7 @@ app.post('/api/rsvp', (req, res) => {
 
 app.get('/api/rsvp/export', async (req, res) => {
   if (req.query.key !== KEY) return res.status(403).send('Wrong key');
-  res.attachment('Prova-Anan-RSVP.xlsx');
+  res.attachment('Aina-Anan-RSVP.xlsx');
   await workbook(await load()).xlsx.write(res);
   res.end();
 });

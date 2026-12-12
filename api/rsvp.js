@@ -10,7 +10,7 @@ export default async function handler(req, res) {
     attending: b.attending === 'Yes' ? 'Yes' : 'No',
     guests: ['1', '2', '3', '4', '5+'].includes(b.guests) ? b.guests : '1',
     note: text(b.note, 600),
-    guess: ['Prova', 'Anan', 'Both'].includes(b.guess) ? b.guess : '',
+    guess: ['Aina', 'Anan', 'Both'].includes(b.guess) ? b.guess : '',
     looking: text(b.looking, 160)
   };
   if (row.attending === 'No') { row.guests = '0'; row.guess = ''; row.looking = ''; }

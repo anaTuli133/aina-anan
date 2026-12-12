@@ -9,7 +9,6 @@ const gallery = ['umbrella','happy-place','rain-dance','festive-split','movie-ni
 const place = encodeURIComponent(`${c.venue} ${c.area}`);
 const maps = 'https://www.google.com/maps/search/?api=1&query=' + place;
 const directions = 'https://www.google.com/maps/dir/?api=1&destination=' + place;
-const story = n => `/pictures/story/${n}.jpg`;
 
 function Countdown() {
   const [now, setNow] = useState(Date.now());
@@ -62,118 +61,68 @@ function Music({on, setOn}) {
   </>;
 }
 
-const SIDES = [['Bride’s family / friend', 'Prova’s side'], ['Groom’s family / friend', 'Anan’s side']];
-const GUESS = [['Prova', 'Prova'], ['Anan', 'Anan'], ['Both', 'Both, the hall will shake']];
-const LOOKING = ['Seeing the couple', 'The dinner', 'Photos with everyone', 'Dua together', 'All of it'];
-const phoneOk = v => /^(\+?88)?01[3-9]\d{8}$/.test(v.replace(/[\s-]/g, ''));
-
 function Rsvp() {
-  const [f, setF] = useState({name:'', contact:'', side:'', attending:'', guests:1, guess:'', looking:[], note:''});
+  const [f, setF] = useState({name:'', contact:'', side:'', attending:'', guests:1, note:''});
   const [state, setState] = useState(''), [error, setError] = useState('');
   const set = (k, v) => setF(p => ({...p, [k]: v}));
-  const toggle = v => setF(p => ({...p, looking: p.looking.includes(v) ? p.looking.filter(x => x !== v) : [...p.looking, v]}));
-  const yes = f.attending === 'Yes', first = f.name.trim().split(/\s+/)[0];
+  const yes = f.attending === 'Yes';
   async function send(e) {
     e.preventDefault();
-    if (!phoneOk(f.contact)) return setError('Please enter a mobile number like 01XXXXXXXXX.');
-    if (!f.side) return setError('Please tell us whose side you are on.');
-    if (!f.attending) return setError('Please tell us if you will join us.');
+    if (!f.name.trim()) return setError('Please enter your full name.');
+    if (!f.side) return setError('Please choose your relation or side.');
+    if (!f.attending) return setError('Please let us know if you will attend.');
     setState('sending'); setError('');
     try {
-      const body = {...f, contact: f.contact.replace(/[\s-]/g, ''), guests: f.guests >= 5 ? '5+' : String(f.guests), looking: f.looking.join(', ')};
-      const r = await fetch('/api/rsvp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+      const r = await fetch('/api/rsvp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...f, guests: f.guests >= 5 ? '5+' : String(f.guests)})});
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error);
       setState('done');
     } catch (err) { setState(''); setError(err.message || 'Could not send. Check your internet and try again.'); }
   }
-  if (state === 'done') return <div className="pass" role="status">
-    <div className="pass-top">
-      <p className="script">Thank you, {first}</p>
-      <p>{yes ? 'Your place is kept for you. We can’t wait to celebrate together.' : 'We will miss you very much. Please keep us in your dua.'}</p>
+  if (state === 'done') return <div className="thanks" role="status"><p className="script">Thank you!</p>
+    <p>{f.name.trim()}, {yes ? 'we can’t wait to celebrate with you!' : 'we will miss you and thank you for your love.'}</p></div>;
+  return <form onSubmit={send} noValidate>
+    <div><label htmlFor="name">Full name *</label><input type="text" id="name" maxLength="80" autoComplete="name" value={f.name} onChange={e => set('name', e.target.value)}/></div>
+    <div className="two">
+      <div><label htmlFor="contact">Phone or email</label><input type="text" id="contact" maxLength="80" placeholder="Optional" value={f.contact} onChange={e => set('contact', e.target.value)}/></div>
+      <div><label htmlFor="side">Relation / side *</label><select id="side" value={f.side} onChange={e => set('side', e.target.value)}>
+        <option value="">Choose one</option><option>Bride's Family/Friend</option><option>Groom's Family/Friend</option><option>Mutual Guest</option></select></div>
     </div>
-    <div className="pass-bottom">
-      {yes ? <><span>Admit</span><b>{f.guests >= 5 ? '5+' : f.guests}</b><span>{f.guests === 1 ? 'guest' : 'guests'}</span>
-        <small>{c.dateText} · 7:00 PM<br/>{c.venue}, {c.area}</small></>
-        : <img src={pic('sleepy')} alt="The couple resting together"/>}
-    </div>
-  </div>;
-  return <form className="reply" onSubmit={send} noValidate>
-    <header className="reply-head">
-      <span className="star" aria-hidden="true">✦</span>
-      <p className="rh-title">Will you join us?</p>
-    </header>
-
-    <label className="line">Your name<input required maxLength="80" autoComplete="name" value={f.name} onChange={e => set('name', e.target.value)}/></label>
-    <label className="line">Mobile number<input required type="tel" inputMode="tel" autoComplete="tel" maxLength="16" placeholder="01XXXXXXXXX" value={f.contact} onChange={e => set('contact', e.target.value)}/></label>
-
-    <fieldset><legend>Whose side are you on?</legend><div className="chips">
-      {SIDES.map(([v, t]) => <button type="button" key={v} aria-pressed={f.side === v} onClick={() => set('side', v)}>{t}</button>)}
-    </div></fieldset>
-
-    <fieldset><legend>Your reply</legend><div className="tiles">
-      <button type="button" aria-pressed={yes} onClick={() => set('attending', 'Yes')}><b>Joyfully accept</b><span>InshaAllah, I will be there</span></button>
-      <button type="button" aria-pressed={f.attending === 'No'} onClick={() => set('attending', 'No')}><b>Regretfully decline</b><span>With love and dua</span></button>
-    </div></fieldset>
-
-    {yes && <>
-      <fieldset><legend>How many seats should we keep? <em>(including you)</em></legend>
-        <div className="stepper">
-          <button type="button" aria-label="One fewer" disabled={f.guests <= 1} onClick={() => set('guests', f.guests - 1)}>−</button>
-          <output aria-live="polite"><b>{f.guests >= 5 ? '5+' : f.guests}</b><span className="seats" aria-hidden="true">{Array.from({length: f.guests}, (_, i) => <i key={i}/>)}</span></output>
-          <button type="button" aria-label="One more" disabled={f.guests >= 5} onClick={() => set('guests', f.guests + 1)}>+</button>
-        </div></fieldset>
-
-      <fieldset><legend>A little bet: who will say “Kobul” louder?</legend><div className="chips">
-        {GUESS.map(([v, t]) => <button type="button" key={v} aria-pressed={f.guess === v} onClick={() => set('guess', f.guess === v ? '' : v)}>{t}</button>)}
-      </div></fieldset>
-
-      <fieldset><legend>What are you most excited for? <em>(pick any)</em></legend><div className="chips">
-        {LOOKING.map(v => <button type="button" key={v} aria-pressed={f.looking.includes(v)} onClick={() => toggle(v)}>{v}</button>)}
-      </div></fieldset>
-    </>}
-
-    <label className="ruled">A dua, a memory, or advice for married life<textarea rows="4" maxLength="600" value={f.note} onChange={e => set('note', e.target.value)}/></label>
-    {error && <p className="error" role="alert">{error}</p>}
-    <button className="send" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send my reply'}</button>
-    <p className="fine">Every wish is read by the two of us.</p>
+    <div><span className="lbl">Will you attend? *</span><div className="radios">
+      {[['Yes', 'yes', 'Joyfully Accepts', "Yes, I'll be there"], ['No', 'no', 'Regretfully Declines', "No, I can't make it"]].map(([v, k, t, s]) =>
+        <label key={v} className={`radio-card ${k}${f.attending === v ? ' on' : ''}`}><input type="radio" name="att" checked={f.attending === v} onChange={() => set('attending', v)}/>{t}<small>{s}</small></label>)}
+    </div></div>
+    <div><span className="lbl">Total guests attending (including yourself)</span><div className={'pills' + (yes ? '' : ' off')} role="group" aria-label="Number of guests">
+      {[1, 2, 3, 4, 5].map(n => <button type="button" key={n} disabled={!yes} className={f.guests === n ? 'on' : ''} aria-pressed={f.guests === n} onClick={() => set('guests', n)}>{n === 5 ? '5+' : n}</button>)}
+    </div></div>
+    <div><label htmlFor="note">Special note or wishes for the couple</label><textarea id="note" maxLength="600" value={f.note} onChange={e => set('note', e.target.value)}/></div>
+    {error && <p className="err" role="alert">{error}</p>}
+    <div style={{textAlign: 'center'}}><button className="send" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send RSVP'}</button></div>
   </form>;
 }
 
-
-
 function Story() {
-  return <section id="story" className="tale">
-    <h2>Our Story</h2>
-    <p className="sub">Two hearts, one beautiful beginning.</p>
-    <div className="tale-card">
-      <div className="tl">
-        <div className="tcol">
-          <p className="script tname">Anan</p>
-          <img className="fig" loading="lazy" src={story('anan-grad')} alt="Anan as a graduate"/>
-          <i className="dash"/>
-          <div className="stop"><img loading="lazy" src={story('govt-lab')} alt=""/><b>Govt. Laboratory</b></div>
-          <i className="dash"/>
-          <div className="stop"><img loading="lazy" src={story('dhaka-college')} alt=""/><b>Dhaka College</b><span>Quiet &amp; studious</span></div>
-        </div>
-        <div className="mid"><img loading="lazy" src={story('strangers')} alt="Strangers"/></div>
-        <div className="tcol">
-          <p className="script tname">Prova</p>
-          <img className="fig" loading="lazy" src={story('prova-grad')} alt="Prova as a graduate"/>
-          <i className="dash"/>
-          <div className="stop"><img loading="lazy" src={story('viqarunnisa')} alt=""/><b>Viqarunnisa Noon</b></div>
-          <i className="dash"/>
-          <div className="stop"><img loading="lazy" src={story('dhaka-city-college')} alt=""/><b>Dhaka City College</b><span>Lively &amp; playful</span></div>
-        </div>
-      </div>
-      <div className="meet">
-        <i className="dash"/>
-        <img loading="lazy" src={story('meet')} alt="The two meet at AUST over a cup of coffee"/>
-        <p className="opp">Opposite poles, one miraculous hello</p>
-        <i className="dash"/>
-        <img className="final" loading="lazy" src={story('forever')} alt="Prova and Anan as bride and groom"/>
-        <p className="script fe">Forever Begins – Alhamdulillah</p>
-      </div>
+  return <section id="story" className="ref"><div className="corners" aria-hidden="true"><i/><i/><i/><i/></div>
+  <h2 className="script">Our Story</h2>
+  <div className="tl">
+    <div className="col">
+      <img className="fig" loading="lazy" src="/pictures/story/anan-grad.jpg" alt="Anan as a graduate"/>
+      <i className="dash"/>
+      <div className="stop"><img loading="lazy" src="/pictures/story/govt-lab.jpg" alt=""/><b>Govt. Laboratory</b></div>
+      <i className="dash"/>
+      <div className="stop"><img loading="lazy" src="/pictures/story/dhaka-college.jpg" alt=""/><b>Dhaka College</b><span className="cap">Quiet &amp; studious</span></div>
     </div>
+    <div className="mid"><img loading="lazy" src="/pictures/story/strangers.jpg" alt="Strangers"/></div>
+    <div className="col">
+      <img className="fig" loading="lazy" src="/pictures/story/aina-grad.jpg" alt="Aina as a graduate"/>
+      <i className="dash"/>
+      <div className="stop"><img loading="lazy" src="/pictures/story/viqarunnisa.jpg" alt=""/><b>Viqarunnisa Noon</b></div>
+      <i className="dash"/>
+      <div className="stop"><img loading="lazy" src="/pictures/story/dhaka-city-college.jpg" alt=""/><b>Dhaka City College</b><span className="cap">Lively &amp; playful</span></div>
+    </div>
+  </div>
+  <div className="meet"><i className="dash"/><img loading="lazy" src="/pictures/story/meet.jpg" alt="The two meet at AUST over a cup of coffee"/><p className="opp">Opposite poles, one miraculous hello</p><i className="dash"/>
+    <img className="final" loading="lazy" src="/pictures/story/forever.jpg" alt="Aina and Anan as bride and groom"/><p className="script fe">Forever Begins – Alhamdulillah</p></div>
+
   </section>;
 }
 
@@ -216,11 +165,14 @@ function Venue() {
       <div className="ico" aria-hidden="true" dangerouslySetInnerHTML={{__html: icons[i]}}/>
       <div className="t">{t}</div><h3>{h}</h3><p>{d}</p></div>)}</div>
     <p className="note">{c.note}</p>
-    <div className="card dress">
-      <span className="badge">Important</span>
-      <h3>A little dress code note</h3>
-      <p>To let the bride shine in her traditional attire, we kindly request our guests <b>not to wear red</b> (including crimson, scarlet or bright maroon). Pastels, emerald, navy, gold and beige are all lovely.</p>
-      <div className="dots">{['#f3c9d3','#d9cdef','#c5dcc9','#1f7a5a','#233a6b','#c9a14e','#e8d9bd'].map(x => <i key={x} style={{background: x}}/>)}<i className="no" title="Please avoid red"/></div>
+    <div className="dress2">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#fff" stroke="#c9a45c" strokeWidth="2"/><path d="M28 20h24l-3 12 9 32H22l9-32z" fill="#c0262d" opacity=".9"/><circle cx="40" cy="40" r="30" fill="none" stroke="#3c2d33" strokeWidth="5"/><path d="M19 61L61 19" stroke="#3c2d33" strokeWidth="5" strokeLinecap="round"/></svg>
+      <div>
+        <span className="badge">Important</span>
+        <h3>Please do not wear red</h3>
+        <p>To let the bride shine in her traditional bridal attire, we <b className="hl">strictly request</b> our beloved guests and relatives <b className="redhl">not to wear Red</b> (including crimson, scarlet, or bright maroon). Feel free to wear pastel shades, emerald green, navy, gold, beige, or any other festive colors!</p>
+        <div className="dots">{['#f7dfe4','#e3d9f1','#0f7a5a','#1f2f5a','#c9a45c','#e8dcc4'].map(x => <i key={x} style={{background: x}}/>)}<i className="no" title="Please avoid red"/></div>
+      </div>
     </div>
   </section>;
 }
@@ -299,27 +251,47 @@ function App() {
     <main className={stage < 2 ? 'pre' : ''}>
       <nav>{['story','venue','gallery','rsvp'].map(x => <a key={x} href={'#' + x}>{x === 'rsvp' ? 'RSVP' : x[0].toUpperCase() + x.slice(1)}</a>)}</nav>
       <header>
-        <div className="hero">
-          <div className="invite">
-            <p className="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ</p>
-            <p className="trans">In the name of Allah, the Most Gracious, the Most Merciful</p>
-            <p className="lead">Together with their families</p>
-            <h1 className="pair" aria-label={`${c.bride} and ${c.groom}`}>
-              <span className="who"><span className="nm">{c.brideShort}</span><small>{c.brideParents}</small></span>
-              <span className="and" aria-hidden="true"><i>♥</i><b>AND</b></span>
-              <span className="who"><span className="nm">{c.groomShort}</span><small>{c.groomParents}</small></span>
-            </h1>
-            <p className="lead">cordially invite you to celebrate their wedding</p>
-            <p className="date">{c.dateText}</p>
-            <Countdown/>
-          </div>
-          <div className="arch"><img src={pic('proposal')} alt="Prova and Anan"/></div>
+        <div className="inv">
+          <p className="inv-ar" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ</p>
+          <p className="inv-en">In the name of Allah, the Most Gracious, the Most Merciful</p>
+          <p className="inv-line">Together with their families</p>
+          <h1 className="duo" aria-label="Aina and Anan">
+            {[[c.brideShort, c.brideParents], null, [c.groomShort, c.groomParents]].map((x, i) => x
+              ? <span className="p" key={i}><span className="n">{x[0]}</span><span className="par">{x[1].split(' & ')[0]}<br/>&amp; {x[1].split(' & ')[1]}</span></span>
+              : <span className="mid-and" key={i} aria-hidden="true"><i/><b>♥</b>and<i/></span>)}
+          </h1>
+          <p className="inv-line">cordially invite you to celebrate their wedding</p>
+          <p className="inv-date">{c.dateText}</p>
+          <Countdown/>
         </div>
       </header>
 
+      <section className="card-sec">
+          <div className="ref mihrab">
+            <svg className="lant" viewBox="0 0 90 150" aria-hidden="true"><g stroke="#b38a3c" strokeWidth="1.5" fill="none"><path d="M22 0v34M62 0v56"/></g>
+    <g><path d="M22 34l-10 14v26h20V48z" fill="#f3d98c" stroke="#b38a3c" strokeWidth="1.5"/><path d="M12 48h20M22 40v4" stroke="#b38a3c"/><circle cx="22" cy="62" r="5" fill="#fff6cf"/><path d="M14 74h16l-8 12z" fill="#d9b25c" stroke="#b38a3c"/>
+    <path d="M62 56l-12 16v34h24V72z" fill="#f3d98c" stroke="#b38a3c" strokeWidth="1.5"/><path d="M50 72h24M62 64v6" stroke="#b38a3c"/><circle cx="62" cy="90" r="6" fill="#fff6cf"/><path d="M52 106h20l-10 16z" fill="#d9b25c" stroke="#b38a3c"/></g></svg>
+            <svg className="rose" viewBox="0 0 120 120" aria-hidden="true"><g fill="#f0b8c4"><circle cx="46" cy="46" r="30"/></g><g fill="none" stroke="#d98ea2" strokeWidth="2"><path d="M46 28c10 0 18 8 18 18s-8 18-18 18-14-8-14-14 6-10 12-10 8 4 8 8"/></g><circle cx="92" cy="30" r="18" fill="#f9ece4"/><path d="M92 18c6 0 10 5 10 11s-5 10-10 10-8-4-8-8 4-6 7-6" fill="none" stroke="#e3c9b8" strokeWidth="1.5"/><g fill="#9fb59a"><path d="M16 84c18-4 28 4 34 16-18 4-30-2-34-16z"/><path d="M70 74c10-10 24-10 34-2-8 12-24 14-34 2z"/><path d="M84 96c12-2 22 4 26 14-12 4-22 0-26-14z" opacity=".8"/></g><g fill="#fff"><circle cx="20" cy="30" r="4"/><circle cx="28" cy="16" r="3"/><circle cx="68" cy="14" r="3.5"/></g></svg>
+            <div className="rose-b"><svg className="rose" viewBox="0 0 120 120" aria-hidden="true"><g fill="#f0b8c4"><circle cx="46" cy="46" r="30"/></g><g fill="none" stroke="#d98ea2" strokeWidth="2"><path d="M46 28c10 0 18 8 18 18s-8 18-18 18-14-8-14-14 6-10 12-10 8 4 8 8"/></g><circle cx="92" cy="30" r="18" fill="#f9ece4"/><path d="M92 18c6 0 10 5 10 11s-5 10-10 10-8-4-8-8 4-6 7-6" fill="none" stroke="#e3c9b8" strokeWidth="1.5"/><g fill="#9fb59a"><path d="M16 84c18-4 28 4 34 16-18 4-30-2-34-16z"/><path d="M70 74c10-10 24-10 34-2-8 12-24 14-34 2z"/><path d="M84 96c12-2 22 4 26 14-12 4-22 0-26-14z" opacity=".8"/></g><g fill="#fff"><circle cx="20" cy="30" r="4"/><circle cx="28" cy="16" r="3"/><circle cx="68" cy="14" r="3.5"/></g></svg></div>
+            <p className="bism" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+            <p className="bism-en">In the name of Allah, the Most Gracious, the Most Merciful</p>
+            <p className="blessing">With the blessings of Allah and our families</p>
+            <h1 className="wed">Wedding</h1>
+            <div className="heartline" aria-hidden="true"><i/><span>♥</span><i/></div>
+            <p className="cer">Ceremony</p><p className="of">of</p>
+            <div className="pair">
+              <div className="who"><div className="nm">{c.brideShort}</div><div className="full2">{c.bride}</div><p>{c.brideParents.toUpperCase()}</p></div>
+              <div className="vline" aria-hidden="true"><i/><span>♥</span><i/></div>
+              <div className="who"><div className="nm">{c.groomShort}</div><div className="full2">{c.groom}</div><p>{c.groomParents.toUpperCase()}</p></div>
+            </div>
+            <p className="mean">Your presence and your dua mean the world to us.</p>
+          </div>
+        <div className="art"><img src="/pictures/couple-art.webp" alt="Illustration of the groom kneeling with roses for the bride"/></div>
+      </section>
+
       <section className="couple">
         <figure><div className="arch" style={{background: '#fdfaf3'}}><img src={pic('groom')} alt="The groom in an ivory sherwani"/></div><figcaption><span className="script">Anan</span>The groom</figcaption></figure>
-        <figure><div className="arch" style={{background: '#fff6ed'}}><img src={pic('bride')} alt="The bride holding white flowers"/></div><figcaption><span className="script">Prova</span>The bride</figcaption></figure>
+        <figure><div className="arch" style={{background: '#fff6ed'}}><img src={pic('bride')} alt="The bride holding white flowers"/></div><figcaption><span className="script">Aina</span>The bride</figcaption></figure>
       </section>
 
       <Story/>
@@ -333,11 +305,11 @@ function App() {
 
       <section className="invites">
         <h2>Keep our invitation</h2>
-        <div><a href={pic('invitation')} download="Prova-Anan-Wedding-Invitation.jpg"><img loading="lazy" src={pic('invitation')} alt="Wedding invitation"/><span className="btn">Download</span></a></div>
+        <div><a href={pic('invitation')} download="Aina-Anan-Wedding-Invitation.jpg"><img loading="lazy" src={pic('invitation')} alt="Wedding invitation"/><span className="btn">Download</span></a></div>
       </section>
 
-      <section id="rsvp"><h2>RSVP</h2><p className="sub">Your presence and your dua will make our day complete.</p><Rsvp/></section>
-      <footer><p className="script">Prova &amp; Anan</p><p>03 . 01 . 2027, with love and gratitude</p></footer>
+      <section id="rsvp" className="ref"><h2 className="script">RSVP</h2><p className="sub">Your presence and your dua will make our day complete.<br/>Please let us know if you can join us.</p><Rsvp/></section>
+      <footer><img className="foot-art" loading="lazy" src="/pictures/couple-footer.jpg" alt=""/><p className="script">Aina &amp; Anan</p><p>03 . 01 . 2027, with love and gratitude</p></footer>
     </main>
 
     <dialog ref={dlg} onClose={() => setZoom(null)} onClick={e => e.target === dlg.current && setZoom(null)}
