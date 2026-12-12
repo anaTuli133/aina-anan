@@ -267,25 +267,6 @@ function App() {
       </header>
 
       <section className="card-sec">
-          <div className="ref mihrab">
-            <svg className="lant" viewBox="0 0 90 150" aria-hidden="true"><g stroke="#b38a3c" strokeWidth="1.5" fill="none"><path d="M22 0v34M62 0v56"/></g>
-    <g><path d="M22 34l-10 14v26h20V48z" fill="#f3d98c" stroke="#b38a3c" strokeWidth="1.5"/><path d="M12 48h20M22 40v4" stroke="#b38a3c"/><circle cx="22" cy="62" r="5" fill="#fff6cf"/><path d="M14 74h16l-8 12z" fill="#d9b25c" stroke="#b38a3c"/>
-    <path d="M62 56l-12 16v34h24V72z" fill="#f3d98c" stroke="#b38a3c" strokeWidth="1.5"/><path d="M50 72h24M62 64v6" stroke="#b38a3c"/><circle cx="62" cy="90" r="6" fill="#fff6cf"/><path d="M52 106h20l-10 16z" fill="#d9b25c" stroke="#b38a3c"/></g></svg>
-            <svg className="rose" viewBox="0 0 120 120" aria-hidden="true"><g fill="#f0b8c4"><circle cx="46" cy="46" r="30"/></g><g fill="none" stroke="#d98ea2" strokeWidth="2"><path d="M46 28c10 0 18 8 18 18s-8 18-18 18-14-8-14-14 6-10 12-10 8 4 8 8"/></g><circle cx="92" cy="30" r="18" fill="#f9ece4"/><path d="M92 18c6 0 10 5 10 11s-5 10-10 10-8-4-8-8 4-6 7-6" fill="none" stroke="#e3c9b8" strokeWidth="1.5"/><g fill="#9fb59a"><path d="M16 84c18-4 28 4 34 16-18 4-30-2-34-16z"/><path d="M70 74c10-10 24-10 34-2-8 12-24 14-34 2z"/><path d="M84 96c12-2 22 4 26 14-12 4-22 0-26-14z" opacity=".8"/></g><g fill="#fff"><circle cx="20" cy="30" r="4"/><circle cx="28" cy="16" r="3"/><circle cx="68" cy="14" r="3.5"/></g></svg>
-            <div className="rose-b"><svg className="rose" viewBox="0 0 120 120" aria-hidden="true"><g fill="#f0b8c4"><circle cx="46" cy="46" r="30"/></g><g fill="none" stroke="#d98ea2" strokeWidth="2"><path d="M46 28c10 0 18 8 18 18s-8 18-18 18-14-8-14-14 6-10 12-10 8 4 8 8"/></g><circle cx="92" cy="30" r="18" fill="#f9ece4"/><path d="M92 18c6 0 10 5 10 11s-5 10-10 10-8-4-8-8 4-6 7-6" fill="none" stroke="#e3c9b8" strokeWidth="1.5"/><g fill="#9fb59a"><path d="M16 84c18-4 28 4 34 16-18 4-30-2-34-16z"/><path d="M70 74c10-10 24-10 34-2-8 12-24 14-34 2z"/><path d="M84 96c12-2 22 4 26 14-12 4-22 0-26-14z" opacity=".8"/></g><g fill="#fff"><circle cx="20" cy="30" r="4"/><circle cx="28" cy="16" r="3"/><circle cx="68" cy="14" r="3.5"/></g></svg></div>
-            <p className="bism" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-            <p className="bism-en">In the name of Allah, the Most Gracious, the Most Merciful</p>
-            <p className="blessing">With the blessings of Allah and our families</p>
-            <h1 className="wed">Wedding</h1>
-            <div className="heartline" aria-hidden="true"><i/><span>♥</span><i/></div>
-            <p className="cer">Ceremony</p><p className="of">of</p>
-            <div className="pair">
-              <div className="who"><div className="nm">{c.brideShort}</div><div className="full2">{c.bride}</div><p>{c.brideParents.toUpperCase()}</p></div>
-              <div className="vline" aria-hidden="true"><i/><span>♥</span><i/></div>
-              <div className="who"><div className="nm">{c.groomShort}</div><div className="full2">{c.groom}</div><p>{c.groomParents.toUpperCase()}</p></div>
-            </div>
-            <p className="mean">Your presence and your dua mean the world to us.</p>
-          </div>
         <div className="art"><img src="/pictures/couple-art.webp" alt="Illustration of the groom kneeling with roses for the bride"/></div>
       </section>
 
