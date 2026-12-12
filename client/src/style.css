@@ -269,3 +269,8 @@ body{background:linear-gradient(180deg,#f8e1e6 0,#fcefee 900px,#fffaf4 45%,#f4ee
 @keyframes halo{0%,100%{box-shadow:0 0 0 4px #fff9,0 0 18px 2px #ecd9a48c}50%{box-shadow:0 0 0 4px #fff9,0 0 38px 10px #ecd9a4f2}}
 @media(max-width:520px){.dress2{flex-direction:column;text-align:center}.dress2 .dots{justify-content:center}}
 .foot-art{width:min(86%,300px);margin:0 auto 14px;padding:10px;border-radius:28px;background:#fff}
+
+/* Our Story + RSVP headings match "Venue and schedule" */
+#story.ref h2.script,#rsvp.ref h2.script{font:600 clamp(2.2rem,6vw,3.4rem)/1.2 'Cormorant Garamond',serif;color:#6b2f47;background:none;-webkit-text-fill-color:currentColor;animation:none;filter:none;margin:0 0 34px;padding:0}
+#story.ref h2.script::before,#rsvp.ref h2.script::before{content:none}
+#story.ref h2.script::after,#rsvp.ref h2.script::after{content:"✦";display:block;width:auto;height:auto;margin:10px auto 0;background:none;color:#c9a24f;font:400 .8rem/1 Jost,sans-serif;-webkit-text-fill-color:currentColor}
