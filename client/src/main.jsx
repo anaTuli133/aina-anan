@@ -1,11 +1,15 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import c from './config.js';
+import icons from './icons.js';
 import './style.css';
 
 const pic = n => `/pictures/${n}.jpg`;
 const gallery = ['umbrella','happy-place','rain-dance','festive-split','movie-night','sleepy','portraits','sweet-look','together','floral-circles'];
-const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${c.venue} ${c.area}`);
+const place = encodeURIComponent(`${c.venue} ${c.area}`);
+const maps = 'https://www.google.com/maps/search/?api=1&query=' + place;
+const directions = 'https://www.google.com/maps/dir/?api=1&destination=' + place;
+const story = n => `/pictures/story/${n}.jpg`;
 
 function Countdown() {
   const [now, setNow] = useState(Date.now());
@@ -136,6 +140,91 @@ function Rsvp() {
 }
 
 
+
+function Story() {
+  return <section id="story" className="tale">
+    <h2>Our Story</h2>
+    <p className="sub">Two hearts, one beautiful beginning.</p>
+    <div className="tale-card">
+      <div className="tl">
+        <div className="tcol">
+          <p className="script tname">Anan</p>
+          <img className="fig" loading="lazy" src={story('anan-grad')} alt="Anan as a graduate"/>
+          <i className="dash"/>
+          <div className="stop"><img loading="lazy" src={story('govt-lab')} alt=""/><b>Govt. Laboratory</b></div>
+          <i className="dash"/>
+          <div className="stop"><img loading="lazy" src={story('dhaka-college')} alt=""/><b>Dhaka College</b><span>Quiet &amp; studious</span></div>
+        </div>
+        <div className="mid"><img loading="lazy" src={story('strangers')} alt="Strangers"/></div>
+        <div className="tcol">
+          <p className="script tname">Prova</p>
+          <img className="fig" loading="lazy" src={story('prova-grad')} alt="Prova as a graduate"/>
+          <i className="dash"/>
+          <div className="stop"><img loading="lazy" src={story('viqarunnisa')} alt=""/><b>Viqarunnisa Noon</b></div>
+          <i className="dash"/>
+          <div className="stop"><img loading="lazy" src={story('dhaka-city-college')} alt=""/><b>Dhaka City College</b><span>Lively &amp; playful</span></div>
+        </div>
+      </div>
+      <div className="meet">
+        <i className="dash"/>
+        <img loading="lazy" src={story('meet')} alt="The two meet at AUST over a cup of coffee"/>
+        <p className="opp">Opposite poles, one miraculous hello</p>
+        <i className="dash"/>
+        <img className="final" loading="lazy" src={story('forever')} alt="Prova and Anan as bride and groom"/>
+        <p className="script fe">Forever Begins – Alhamdulillah</p>
+      </div>
+    </div>
+  </section>;
+}
+
+function Venue() {
+  const [copied, setCopied] = useState(false);
+  async function copy() {
+    try { await navigator.clipboard.writeText(`${c.venue}, ${c.address}`); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
+  }
+  return <section id="venue" className="vn">
+    <h2>Venue and schedule</h2>
+    <p className="sub">An evening of love and blessings</p>
+    <div className="loc">
+      <a className="mapart" href={maps} target="_blank" rel="noreferrer" aria-label="Open the venue in Google Maps">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="300" fill="#f6f1e8"/>
+          <path d="M-10 40C60 20 120 70 170 50S280 0 420 30V-10H-10Z" fill="#dfeaf1"/>
+          <path d="M250 150c40-20 90-10 110 20 18 28-10 70-60 76-44 5-84-14-92-44-6-24 10-42 42-52Z" fill="#e2eedb"/>
+          <g stroke="#fff" strokeLinecap="round" fill="none">
+            <path d="M-10 230L410 120" strokeWidth="16"/><path d="M120 -10L170 310" strokeWidth="12"/><path d="M-10 120L420 210" strokeWidth="9"/>
+            <path d="M300 -10L250 310" strokeWidth="9"/><path d="M40 310L90 90" strokeWidth="7"/><path d="M340 70L420 90" strokeWidth="7"/>
+          </g>
+          <path d="M-10 230L410 120" stroke="#cfd3e8" strokeWidth="5" strokeLinecap="round" fill="none"/>
+        </svg>
+        <span className="pin" aria-hidden="true"><i/></span>
+        <span className="pin-label">{c.venue}</span>
+      </a>
+      <div className="loc-info">
+        <p className="eyebrow">Where</p>
+        <h3>{c.venue}</h3>
+        <p className="addr">{c.address}</p>
+        <p className="when">{c.dateText} · 7:00 PM</p>
+        <div className="actions">
+          <a className="btn" href={maps} target="_blank" rel="noreferrer">Open in Google Maps</a>
+          <a className="btn ghost" href={directions} target="_blank" rel="noreferrer">Get directions</a>
+          <button type="button" className="btn ghost" onClick={copy}>{copied ? 'Copied ✓' : 'Copy address'}</button>
+        </div>
+      </div>
+    </div>
+    <div className="stage">{c.schedule.map(([t, h, d], i) => <div className="ev" key={h}>
+      <div className="ico" aria-hidden="true" dangerouslySetInnerHTML={{__html: icons[i]}}/>
+      <div className="t">{t}</div><h3>{h}</h3><p>{d}</p></div>)}</div>
+    <p className="note">{c.note}</p>
+    <div className="card dress">
+      <span className="badge">Important</span>
+      <h3>A little dress code note</h3>
+      <p>To let the bride shine in her traditional attire, we kindly request our guests <b>not to wear red</b> (including crimson, scarlet or bright maroon). Pastels, emerald, navy, gold and beige are all lovely.</p>
+      <div className="dots">{['#f3c9d3','#d9cdef','#c5dcc9','#1f7a5a','#233a6b','#c9a14e','#e8d9bd'].map(x => <i key={x} style={{background: x}}/>)}<i className="no" title="Please avoid red"/></div>
+    </div>
+  </section>;
+}
+
 // ---------- Opening doors cover ----------
 const Lotus = ({style}) => <svg className="lotus" style={style} viewBox="0 0 100 150" aria-hidden="true">
   <path d="M50 70V150" stroke="#e6d3a3" strokeWidth="1.2" fill="none"/>
@@ -208,8 +297,8 @@ function App() {
     <Music on={music} setOn={setMusic}/>
 
     <main className={stage < 2 ? 'pre' : ''}>
+      <nav>{['story','venue','gallery','rsvp'].map(x => <a key={x} href={'#' + x}>{x === 'rsvp' ? 'RSVP' : x[0].toUpperCase() + x.slice(1)}</a>)}</nav>
       <header>
-        <nav>{['story','venue','gallery','rsvp'].map(x => <a key={x} href={'#' + x}>{x === 'rsvp' ? 'RSVP' : x[0].toUpperCase() + x.slice(1)}</a>)}</nav>
         <div className="hero">
           <div className="invite">
             <p className="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ</p>
@@ -233,22 +322,9 @@ function App() {
         <figure><div className="arch" style={{background: '#fff6ed'}}><img src={pic('bride')} alt="The bride holding white flowers"/></div><figcaption><span className="script">Prova</span>The bride</figcaption></figure>
       </section>
 
-      <section id="story" className="story"><h2>Our Story</h2><img loading="lazy" src={pic('our-story')} alt="Our story: Two hearts, one beautiful beginning"/></section>
+      <Story/>
 
-      <section id="venue">
-        <h2>Venue and schedule</h2>
-        <div className="venue">
-          <a className="map" href={maps} target="_blank" rel="noreferrer" aria-label="Open the venue in Google Maps">
-            <iframe title="Venue map" loading="lazy" tabIndex="-1" src={`https://www.google.com/maps?q=${encodeURIComponent(c.venue + ' ' + c.area)}&output=embed`}/>
-            <span className="btn">Open in Google Maps</span>
-          </a>
-          <div><h3>{c.venue}</h3><p>{c.area}</p>
-            <ol>{c.schedule.map(([t, h, d]) => <li key={h}><b>{t}</b><strong>{h}</strong><span>{d}</span></li>)}</ol></div>
-        </div>
-        <div className="card dress"><h3>A little dress code note</h3>
-          <p>To let the bride shine in her traditional attire, we kindly request our guests <b>not to wear red</b> (including crimson, scarlet or bright maroon). Pastels, emerald, navy, gold and beige are all lovely.</p>
-          <div className="dots">{['#f3c9d3','#d9cdef','#c5dcc9','#1f7a5a','#233a6b','#c9a14e','#e8d9bd'].map(x => <i key={x} style={{background: x}}/>)}</div></div>
-      </section>
+      <Venue/>
 
       <section id="gallery">
         <h2>Our little moments</h2>
