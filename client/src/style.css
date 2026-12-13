@@ -274,3 +274,38 @@ body{background:linear-gradient(180deg,#f8e1e6 0,#fcefee 900px,#fffaf4 45%,#f4ee
 #story.ref h2.script,#rsvp.ref h2.script{font:600 clamp(2.2rem,6vw,3.4rem)/1.2 'Cormorant Garamond',serif;color:#6b2f47;background:none;-webkit-text-fill-color:currentColor;animation:none;filter:none;margin:0 0 34px;padding:0}
 #story.ref h2.script::before,#rsvp.ref h2.script::before{content:none}
 #story.ref h2.script::after,#rsvp.ref h2.script::after{content:"✦";display:block;width:auto;height:auto;margin:10px auto 0;background:none;color:#c9a24f;font:400 .8rem/1 Jost,sans-serif;-webkit-text-fill-color:currentColor}
+
+/* ---------- Pastel refresh: headings, RSVP controls, story ---------- */
+h2::after,#rsvp.ref h2::after,#story.ref h2.script::after,#rsvp.ref h2.script::after{content:none}
+body h2,#story.ref h2.script,#rsvp.ref h2.script,#rsvp.ref .thanks .script{font-family:Marcellus,serif;font-weight:400;color:#6b2f47;background:none;-webkit-text-fill-color:currentColor;animation:none;filter:none;text-shadow:none;letter-spacing:.03em}
+#rsvp.ref .thanks .script{font-size:clamp(2.2rem,8vw,3rem);margin-bottom:10px}
+
+#rsvp.ref .send{background:linear-gradient(135deg,#8a4560,#6b2f47);font:400 1.15rem Marcellus,serif;letter-spacing:.14em;text-transform:none;padding:16px 52px;box-shadow:0 0 0 4px #f6dce4,0 12px 24px -10px #6b2f47aa}
+
+#rsvp.ref .pills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:360px}
+#rsvp.ref .pills button{width:auto;height:62px;border-radius:999px 999px 14px 14px;border:1.5px solid #e9c9d3;background:#fdf0f3;color:#6b2f47;font:400 1.25rem Marcellus,serif;transition:transform .2s,background .2s}
+#rsvp.ref .pills button.on{background:#6b2f47;border-color:#6b2f47;color:#fff;transform:translateY(-4px)}
+
+#story .fe{font:400 clamp(2.1rem,9vw,3.2rem)/1.35 Parisienne,cursive;color:#9a4664;background:none;-webkit-text-fill-color:currentColor;animation:none}
+
+#story .dash{transform:scaleY(0);transform-origin:top;transition:transform .8s ease}
+#story .dash.seen{transform:none}
+.join{position:relative;max-width:480px;margin:8px auto 30px;height:80px}
+.join svg{width:100%;height:100%;overflow:visible}
+.join path{fill:none;stroke:#c9798f;stroke-width:2;vector-effect:non-scaling-stroke;clip-path:inset(0 0 100% 0);transition:clip-path 1.6s ease}
+.join span{position:absolute;left:50%;bottom:-18px;translate:-50% 0;font-size:1.8rem;color:#c9798f;scale:0;transition:scale .5s 1.5s cubic-bezier(.3,2,.5,1)}
+.join.seen path{clip-path:inset(0 0 0 0)}.join.seen span{scale:1}
+
+.flips{display:flex;justify-content:center;gap:14px;margin:0 auto 26px;max-width:420px}
+.flip{flex:1;height:132px;border:0;background:none;padding:0;cursor:pointer;perspective:800px;font:inherit;color:#6b2f47}
+.flip .in{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;border-radius:22px;background:#fdeef1;border:1.5px solid #edc9d4;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .back{transform:rotateY(180deg);background:#eef3ea;border-color:#cddcc4;font:italic 500 1.2rem/1.4 'Cormorant Garamond',serif}
+.flip i{font-style:normal;font-size:1.6rem}.flip b{font:400 1.3rem Marcellus,serif}.flip small{font-size:.7rem;opacity:.65}
+.aust{display:inline-block;padding:4px 18px;border-radius:999px;background:#eee7f6;color:#5d4880;font:400 1rem Marcellus,serif;letter-spacing:.2em}
+.dua{margin-top:14px;padding:13px 30px;border:1.5px solid #edc9d4;border-radius:999px;background:#fdeef1;color:#6b2f47;font:400 1.05rem Marcellus,serif;cursor:pointer}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.burst i{position:absolute;bottom:-40px;font-style:normal;font-size:1.5rem;animation:rise 1.4s ease-out both}
+@keyframes rise{to{transform:translateY(-85vh) rotate(40deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#story .dash{transform:none}.join path{clip-path:none}.join span{scale:1}.flip .in{transition:none}}

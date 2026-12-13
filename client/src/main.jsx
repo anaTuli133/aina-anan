@@ -100,7 +100,29 @@ function Rsvp() {
   </form>;
 }
 
+function Flip({name, icon, line}) {
+  const [on, setOn] = useState(false);
+  return <button type="button" className={'flip' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setOn(!on)}>
+    <span className="in"><span className="face" aria-hidden={on}><i>{icon}</i><b>{name}</b><small>tap to flip</small></span>
+    <span className="face back" aria-hidden={!on}>{line}</span></span></button>;
+}
+
 function Story() {
+  const [burst, setBurst] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), {threshold: .6});
+    document.querySelectorAll('#story .dash, #story .join').forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  function dua() {
+    setBurst(true);
+    setTimeout(() => {
+      setBurst(false);
+      const note = document.getElementById('note');
+      (note || document.getElementById('rsvp'))?.scrollIntoView({behavior: 'smooth', block: 'center'});
+      note?.focus({preventScroll: true});
+    }, 1600);
+  }
   return <section id="story" className="ref"><div className="corners" aria-hidden="true"><i/><i/><i/><i/></div>
   <h2 className="script">Our Story</h2>
   <div className="tl">
@@ -109,7 +131,7 @@ function Story() {
       <i className="dash"/>
       <div className="stop"><img loading="lazy" src="/pictures/story/govt-lab.jpg" alt=""/><b>Govt. Laboratory</b></div>
       <i className="dash"/>
-      <div className="stop"><img loading="lazy" src="/pictures/story/dhaka-college.jpg" alt=""/><b>Dhaka College</b><span className="cap">Quiet &amp; studious</span></div>
+      <div className="stop"><img loading="lazy" src="/pictures/story/dhaka-college.jpg" alt=""/><b>Dhaka College</b></div>
     </div>
     <div className="mid"><img loading="lazy" src="/pictures/story/strangers.jpg" alt="Strangers"/></div>
     <div className="col">
@@ -117,11 +139,18 @@ function Story() {
       <i className="dash"/>
       <div className="stop"><img loading="lazy" src="/pictures/story/viqarunnisa.jpg" alt=""/><b>Viqarunnisa Noon</b></div>
       <i className="dash"/>
-      <div className="stop"><img loading="lazy" src="/pictures/story/dhaka-city-college.jpg" alt=""/><b>Dhaka City College</b><span className="cap">Lively &amp; playful</span></div>
+      <div className="stop"><img loading="lazy" src="/pictures/story/dhaka-city-college.jpg" alt=""/><b>Dhaka City College</b></div>
     </div>
   </div>
-  <div className="meet"><i className="dash"/><img loading="lazy" src="/pictures/story/meet.jpg" alt="The two meet at AUST over a cup of coffee"/><p className="opp">Opposite poles, one miraculous hello</p><i className="dash"/>
-    <img className="final" loading="lazy" src="/pictures/story/forever.jpg" alt="Aina and Anan as bride and groom"/><p className="script fe">Forever Begins – Alhamdulillah</p></div>
+  <div className="join" aria-hidden="true">
+    <svg viewBox="0 0 100 60" preserveAspectRatio="none"><path pathLength="1" d="M21 0C21 40 50 20 50 60"/><path pathLength="1" d="M79 0C79 40 50 20 50 60"/></svg>
+    <span>♥</span>
+  </div>
+  <div className="flips"><Flip name="Anan" icon="📖" line="Quiet, studious & calm"/><Flip name="Aina" icon="✨" line="Lively, creative & full of hobbies"/></div>
+  <div className="meet"><img loading="lazy" src="/pictures/story/meet.jpg" alt="The two meet at AUST over a cup of coffee"/><span className="aust">AUST</span><p className="opp">Opposite poles, one miraculous hello</p><i className="dash"/>
+    <img className="final" loading="lazy" src="/pictures/story/forever.jpg" alt="Aina and Anan as bride and groom"/><p className="script fe">Forever Begins – Alhamdulillah</p>
+    <button type="button" className="dua" onClick={dua}>Send your dua 🤲</button></div>
+  {burst && <div className="burst" aria-hidden="true">{Array.from({length: 24}, (_, i) => <i key={i} style={{left: `${(i * 41) % 100}%`, animationDelay: `${(i % 8) * .09}s`}}>{i % 2 ? '🌸' : '🤍'}</i>)}</div>}
 
   </section>;
 }
