@@ -12,6 +12,63 @@ const directions = 'https://www.google.com/maps/dir/?api=1&destination=' + place
 
 const Mono = () => <div className="mono" role="img" aria-label="A and A monogram"><span>A</span><i>&amp;</i><span>A</span></div>;
 
+// Bor (bam theke) ar kone (dan theke) hete ashe -> bor hatu gere ful dey, kone chomke jay (T1)
+// -> kone lojja pay (T1B) -> kone hashi mukhe ful ney, bor uthe dnaray (T2).
+// Scroll e dekha gele ekbar cholbe; tap korle abar. Shomoy (second) bodlate T1/T1B/T2 bodlan.
+const T1 = 3.05, T1B = 4.5, T2 = 5.85;
+const SW = 640, SH = 530, GROUND = 516; // stage size & ground line (sheet pixels)
+// x = stage left, w/h = sprite size, dy = ground theke koto nichu (kone-r hem ektu nichu)
+const SP = {
+  gw: {src: 'groom-walk', x: 7, w: 253, h: 496, dy: 0},
+  bw: {src: 'bride-walk', x: 289, w: 281, h: 473, dy: 6},
+  gk: {src: 'groom-kneel', x: 14, w: 342, h: 409, dy: 0},
+  bs: {src: 'bride-surprised', x: 352, w: 255, h: 497, dy: 6},
+  bh: {src: 'bride-shy', x: 370, w: 197, h: 461, dy: 6},
+  gs: {src: 'groom-stand', x: 140, w: 165, h: 483, dy: 0},
+  bm: {src: 'bride-smile', x: 368, w: 231, h: 491, dy: 6},
+};
+const BRIDE = .92; // bride sprites ektu choto (groom-er soman dekhate), kendro thik rekhe
+const at = k => { const s = SP[k], f = k[0] === 'b' ? BRIDE : 1, w = s.w * f;
+  return {left: (s.x + (s.w - w) / 2) / SW * 100 + '%', width: w / SW * 100 + '%', bottom: (SH - GROUND - s.dy) / SH * 100 + '%'}; };
+const BURST = Array.from({length: 16}, (_, i) => {
+  const a = (i / 16) * Math.PI * 2 + (i % 2 ? .25 : 0), d = 60 + (i * 37) % 70;
+  return {dx: Math.round(Math.cos(a) * d), dy: Math.round(Math.sin(a) * d * .8 - 40), r: (i * 53) % 360, t: i % 4 === 0 ? 'h' : 'p', del: (i % 5) * .05};
+});
+function Lyr({k, cls = '', alt = '', children}) { return <div className={'lyr ' + k + ' ' + cls} style={at(k)}><i className="sh"/>{children || <div className="wd"><img src={`/pictures/duo-${SP[k].src}.webp`} alt={alt} draggable="false"/></div>}</div>; }
+function CoupleArt() {
+  const box = useRef(null);
+  const [phase, setPhase] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'done' : 'wait');
+  const [run, setRun] = useState(0);
+  useEffect(() => {
+    if (phase !== 'wait' || run > 0) return;
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setPhase('go'); io.disconnect(); } }, {threshold: .45});
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, [phase, run]);
+  const replay = () => {
+    if (phase !== 'go') return;
+    setPhase('wait'); setRun(r => r + 1);
+    setTimeout(() => setPhase('go'), 80);
+  };
+  return <div className="art">
+    <div ref={box} className={'duo ' + phase} onClick={replay} style={{'--t1': T1 + 's', '--t1b': T1B + 's', '--t2': T2 + 's'}}>
+      <div className="stage" key={run}>
+        <Lyr k="gw"/>
+        <Lyr k="bw"/>
+        <Lyr k="gk"/>
+        <Lyr k="bs"/>
+        <Lyr k="bh"/>
+        <Lyr k="gs"/>
+        <Lyr k="bm" alt="Illustration: the groom kneels with a bouquet and the bride accepts it with a smile"/>
+        {phase === 'go' && <span className="cburst" aria-hidden="true">
+          {BURST.map((b, i) => <i key={i} className={b.t} style={{'--dx': b.dx + 'px', '--dy': b.dy + 'px', '--r': b.r + 'deg', animationDelay: (T2 + .12 + b.del) + 's'}}>{b.t === 'h' ? '♥' : ''}</i>)}
+        </span>}
+        {phase === 'go' && <><b className="hf a1" aria-hidden="true">♥</b><b className="hf a2" aria-hidden="true">♥</b><b className="hf b1" aria-hidden="true">♥</b></>}
+      </div>
+    </div>
+  </div>;
+}
+
 function Nav() {
   const [open, setOpen] = useState(false);
   return <nav className={open ? 'open' : ''} onKeyDown={e => e.key === 'Escape' && setOpen(false)}>
@@ -309,7 +366,7 @@ function App() {
       </header>
 
       <section className="card-sec">
-        <div className="art"><img src="/pictures/couple-art.webp" alt="Illustration of the groom kneeling with roses for the bride"/></div>
+        <CoupleArt/>
       </section>
 
       <section className="couple">

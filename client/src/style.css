@@ -255,7 +255,7 @@ body{background:linear-gradient(180deg,#f8e1e6 0,#fcefee 900px,#fffaf4 45%,#f4ee
 .inv-date{font:600 clamp(1.6rem,7vw,2.3rem)/1.3 'Cormorant Garamond',serif;color:var(--plum);margin:26px 0 22px}
 .inv .count div{max-width:120px;padding:24px 0 18px;border-radius:60px 60px 16px 16px}
 .card-sec{padding-block:24px 40px}
-.art{max-width:380px;margin:48px auto 0;padding:52px 16px 14px;background:#fbf3e4;border-radius:999px 999px 28px 28px;box-shadow:0 0 0 7px #fffaf2,0 0 0 8.5px #c9a45c,0 24px 50px -12px #78552866}
+.art{max-width:440px;margin:48px auto 0;padding:64px 16px 16px;background:#fbf3e4;border-radius:999px 999px 28px 28px;box-shadow:0 0 0 7px #fffaf2,0 0 0 8.5px #c9a45c,0 24px 50px -12px #78552866}
 .art img{width:100%}
 
 /* ---------- Dress code (same as reference) ---------- */
@@ -357,3 +357,49 @@ html{scroll-padding-top:64px}
   nav.open .links{visibility:visible;opacity:1;transform:none}
   nav .links a{display:block;padding:12px 18px;text-align:center;font-size:1.05rem}
 }
+
+/* ---- Couple art: bor-kone hete ashe, hatu gere ful dey, kone lojja pay, hashi mukhe ful ney ---- */
+.art{overflow:hidden}
+.duo{position:relative;aspect-ratio:640/530;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.duo .stage{position:absolute;inset:0}
+.duo .lyr{position:absolute;pointer-events:none}
+.duo img{display:block;width:100%;height:auto}
+.duo .sh{position:absolute;left:10%;right:10%;bottom:-1.6%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(110,70,40,.26),rgba(110,70,40,0))}
+.duo.wait .lyr{opacity:0}
+.duo .gk,.duo .bs,.duo .bh,.duo .gs,.duo .bm{opacity:0}
+.duo.done .gw,.duo.done .bw,.duo.done .gk,.duo.done .bs,.duo.done .bh{opacity:0}
+.duo.done .gs,.duo.done .bm{opacity:1}
+.duo .fl{transform:scaleX(-1)}
+.duo .wd{transform-origin:50% 100%}
+/* 1) hete ashe */
+.duo.go .gw{animation:gWalk 2.3s cubic-bezier(.3,.55,.45,1) both,vanish .12s linear var(--t1) forwards}
+.duo.go .bw{animation:bWalk 2.3s cubic-bezier(.3,.55,.45,1) .5s both,vanish .12s linear var(--t1) forwards}
+.duo.go .gw .wd{animation:waddle .38s ease-in-out 6}
+.duo.go .bw .wd{animation:waddle .38s ease-in-out .5s 6}
+/* 2) bor hatu gere ful dey, kone chomke jay */
+.duo.go .gk{transform-origin:50% 100%;animation:popIn .5s ease-out var(--t1) both,vanish .12s linear var(--t2) forwards}
+.duo.go .bs{transform-origin:50% 100%;animation:popIn .5s ease-out var(--t1) both,vanish .2s ease var(--t1b) forwards}
+/* 3) kone lojja pay */
+.duo.go .bh{transform-origin:50% 100%;animation:swapIn .3s ease-out var(--t1b) both,vanish .2s ease var(--t2) forwards}
+/* 4) kone hashi mukhe ful ney, bor uthe dnaray */
+.duo.go .gs{transform-origin:50% 100%;animation:popIn .55s cubic-bezier(.3,1.5,.5,1) var(--t2) both}
+.duo.go .bm{transform-origin:50% 100%;animation:popIn .55s cubic-bezier(.3,1.5,.5,1) calc(var(--t2) + .05s) both}
+.duo.go .gs .wd,.duo.go .bm .wd{animation:breathe 3.4s ease-in-out calc(var(--t2) + 1s) infinite alternate}
+@keyframes gWalk{from{transform:translateX(-125%)}to{transform:none}}
+@keyframes bWalk{from{transform:translateX(135%)}to{transform:none}}
+@keyframes vanish{to{opacity:0}}
+@keyframes waddle{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-3%) rotate(1.6deg)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.88) translateY(3%)}55%{opacity:1;transform:scale(1.035)}100%{opacity:1;transform:none}}
+@keyframes swapIn{0%{opacity:0;transform:scale(.97)}100%{opacity:1;transform:none}}
+@keyframes breathe{from{transform:scale(1,1)}to{transform:scale(1.006,1.012)}}
+/* petal/heart effects */
+.cburst{position:absolute;left:67%;top:47%;width:0;height:0;z-index:3;pointer-events:none}
+.cburst i{position:absolute;left:-6px;top:-8px;width:11px;height:15px;border-radius:100% 0 100% 0;background:#e98aa3;opacity:0;animation:confet 1.8s cubic-bezier(.15,.7,.3,1) both}
+.cburst i:nth-child(3n){background:#f4b6c4}.cburst i:nth-child(3n+1){background:#d9697f}
+.cburst i.h{background:none;border-radius:0;width:auto;height:auto;font-size:16px;line-height:1;color:#d9435f}
+.duo .hf{position:absolute;font:400 20px/1 sans-serif;color:#e0506d;opacity:0;pointer-events:none;z-index:3}
+.duo .hf.a1{left:80%;top:9%;animation:hfloat 1.8s ease-out calc(var(--t1b) + .15s) both}
+.duo .hf.a2{left:90%;top:20%;font-size:14px;animation:hfloat 1.8s ease-out calc(var(--t1b) + .45s) both}
+.duo .hf.b1{left:33%;top:7%;animation:hfloat 3.2s ease-out calc(var(--t2) + 1.4s) infinite}
+@keyframes confet{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 46px)) scale(1) rotate(var(--r))}}
+@keyframes hfloat{0%{opacity:0;transform:translateY(8px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1.1)}}
