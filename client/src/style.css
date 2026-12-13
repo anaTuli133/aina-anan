@@ -385,6 +385,10 @@ html{scroll-padding-top:64px}
 .duo.go .gs{transform-origin:50% 100%;animation:popIn .55s cubic-bezier(.3,1.5,.5,1) var(--t2) both}
 .duo.go .bm{transform-origin:50% 100%;animation:popIn .55s cubic-bezier(.3,1.5,.5,1) calc(var(--t2) + .05s) both}
 .duo.go .gs .wd,.duo.go .bm .wd{animation:breathe 3.4s ease-in-out calc(var(--t2) + 1s) infinite alternate}
+/* loop: shesh pose halka fade out hoye abar shuru */
+.duo.out .gw,.duo.out .bw{opacity:0}
+.duo.out .gs,.duo.out .bm{animation:vanish .55s ease forwards;opacity:1}
+.duo.out .gs .wd,.duo.out .bm .wd{animation:none}
 @keyframes gWalk{from{transform:translateX(-125%)}to{transform:none}}
 @keyframes bWalk{from{transform:translateX(135%)}to{transform:none}}
 @keyframes vanish{to{opacity:0}}

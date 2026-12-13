@@ -15,7 +15,7 @@ const Mono = () => <div className="mono" role="img" aria-label="A and A monogram
 // Bor (bam theke) ar kone (dan theke) hete ashe -> bor hatu gere ful dey, kone chomke jay (T1)
 // -> kone lojja pay (T1B) -> kone hashi mukhe ful ney, bor uthe dnaray (T2).
 // Scroll e dekha gele ekbar cholbe; tap korle abar. Shomoy (second) bodlate T1/T1B/T2 bodlan.
-const T1 = 3.05, T1B = 4.5, T2 = 5.85;
+const T1 = 3.05, T1B = 4.5, T2 = 5.85, LOOP_GAP = 5; // LOOP_GAP = shesh howar por koto sec thame thakbe
 const SW = 640, SH = 530, GROUND = 516; // stage size & ground line (sheet pixels)
 // x = stage left, w/h = sprite size, dy = ground theke koto nichu (kone-r hem ektu nichu)
 const SP = {
@@ -36,20 +36,31 @@ const BURST = Array.from({length: 16}, (_, i) => {
 });
 function Lyr({k, cls = '', alt = '', children}) { return <div className={'lyr ' + k + ' ' + cls} style={at(k)}><i className="sh"/>{children || <div className="wd"><img src={`/pictures/duo-${SP[k].src}.webp`} alt={alt} draggable="false"/></div>}</div>; }
 function CoupleArt() {
-  const box = useRef(null);
+  const box = useRef(null), timers = useRef([]), live = useRef(false);
   const [phase, setPhase] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'done' : 'wait');
   const [run, setRun] = useState(0);
-  useEffect(() => {
-    if (phase !== 'wait' || run > 0) return;
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setPhase('go'); io.disconnect(); } }, {threshold: .45});
-    io.observe(box.current);
-    return () => io.disconnect();
-  }, [phase, run]);
-  const replay = () => {
-    if (phase !== 'go') return;
-    setPhase('wait'); setRun(r => r + 1);
-    setTimeout(() => setPhase('go'), 80);
+  const reduced = useRef(phase === 'done');
+  const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  // shuru theke chalu -> shesh hoye LOOP_GAP sec thame -> halka fade -> abar shuru (loop)
+  const start = () => {
+    clear(); live.current = true;
+    setRun(r => r + 1); setPhase('go');
+    timers.current = [
+      setTimeout(() => setPhase('out'), (T2 + .6 + LOOP_GAP) * 1000),
+      setTimeout(start, (T2 + .6 + LOOP_GAP + .6) * 1000),
+    ];
   };
+  // screen e ashle shuru, screen theke berole reset (abar ashle 1st theke)
+  useEffect(() => {
+    if (reduced.current) return;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.intersectionRatio >= .45 && !live.current) start();
+      else if (!e.isIntersecting && live.current) { clear(); live.current = false; setPhase('wait'); }
+    }), {threshold: [0, .45]});
+    io.observe(box.current);
+    return () => { io.disconnect(); clear(); };
+  }, []);
+  const replay = () => { if (!reduced.current && live.current) start(); };
   return <div className="art">
     <div ref={box} className={'duo ' + phase} onClick={replay} style={{'--t1': T1 + 's', '--t1b': T1B + 's', '--t2': T2 + 's'}}>
       <div className="stage" key={run}>
