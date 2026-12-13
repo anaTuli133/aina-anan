@@ -13,20 +13,12 @@ const directions = 'https://www.google.com/maps/dir/?api=1&destination=' + place
 const Mono = () => <div className="mono" role="img" aria-label="A and A monogram"><span>A</span><i>&amp;</i><span>A</span></div>;
 
 function Nav() {
-  const [hide, setHide] = useState(false);
-  useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y < 80) setHide(false);
-      else if (Math.abs(y - last) < 6) return;
-      else setHide(y > last);
-      last = y;
-    };
-    window.addEventListener('scroll', onScroll, {passive: true});
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-  return <nav className={hide ? 'hide' : ''}>{['story', 'venue', 'gallery', 'rsvp'].map(x => <a key={x} href={'#' + x}>{x === 'rsvp' ? 'RSVP' : x[0].toUpperCase() + x.slice(1)}</a>)}</nav>;
+  const [open, setOpen] = useState(false);
+  return <nav className={open ? 'open' : ''} onKeyDown={e => e.key === 'Escape' && setOpen(false)}>
+    <button type="button" className="logo" aria-label="Back to top" onClick={() => { setOpen(false); window.scrollTo({top: 0, behavior: 'smooth'}); }}><Mono/></button>
+    <button type="button" className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><i/><i/><i/></button>
+    <div className="links">{['story', 'venue', 'gallery', 'rsvp'].map(x => <a key={x} href={'#' + x} onClick={() => setOpen(false)}>{x === 'rsvp' ? 'RSVP' : x[0].toUpperCase() + x.slice(1)}</a>)}</div>
+  </nav>;
 }
 
 function Countdown() {

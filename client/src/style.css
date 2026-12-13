@@ -336,6 +336,24 @@ header::after{bottom:0;right:0;rotate:180deg}
 #rsvp.ref .pills{max-width:310px}
 #rsvp.ref .pills button{width:100%;height:auto;min-width:0;min-height:0;aspect-ratio:1;padding:0;border-radius:50%}
 
-/* Menu slides away while scrolling down, returns on scroll up */
-nav{transition:transform .35s ease,opacity .35s ease}
-nav.hide:not(:focus-within){transform:translateY(-160%);opacity:0;pointer-events:none}
+
+/* Fixed solid top bar: content scrolls below it, never through it */
+nav{position:sticky;top:0;z-index:15;width:100%;max-width:none;margin:0;border-radius:0;border:0;border-bottom:1px solid #e6d3a3;background:#fff8f3;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 4px 14px -10px #6b2f4766;padding:calc(8px + env(safe-area-inset-top,0px)) 6px 8px}
+html{scroll-padding-top:64px}
+
+/* Menu: links in a row on wide screens; logo + menu button on phones */
+.links{display:flex;gap:6px}
+.logo,.burger{display:none;border:0;background:none;padding:0;cursor:pointer}
+@media(max-width:640px){
+  nav{justify-content:space-between;align-items:center;padding-left:16px;padding-right:10px}
+  .logo{display:block}
+  .logo .mono{margin:0;font-size:1.15rem}.logo .mono i{font-size:2.1rem}
+  .burger{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px}
+  .burger i{width:22px;height:2px;border-radius:2px;background:#6b2f47;transition:transform .25s,opacity .25s}
+  nav.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  nav.open .burger i:nth-child(2){opacity:0}
+  nav.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .links{position:absolute;top:100%;right:10px;margin-top:6px;min-width:170px;flex-direction:column;gap:2px;padding:8px;border:1px solid #e6d3a3;border-radius:18px;background:#fff8f3;box-shadow:0 16px 30px -12px #6b2f4755;visibility:hidden;opacity:0;transform:translateY(-8px);transition:.22s}
+  nav.open .links{visibility:visible;opacity:1;transform:none}
+  nav .links a{display:block;padding:12px 18px;text-align:right;font-size:1.05rem}
+}
