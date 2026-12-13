@@ -116,11 +116,20 @@ window.onYouTubeIframeAPIReady = () => {
   });
 };
 // call this directly from a tap so phones allow the sound
-function playMusic(on) { ytWanted = on; if (ytReady) on ? yt.playVideo() : yt.pauseVideo(); }
+// Main: /music.mp3 (Instagram/WhatsApp in-app browser e-o chole). mp3 na chollei tobe YouTube fallback.
+const audio = typeof Audio !== 'undefined' ? Object.assign(new Audio('/music.mp3'), {loop: true, preload: 'auto', volume: .7}) : null;
+let useYT = false;
+function playMusic(on) {
+  ytWanted = on;
+  if (!on) { audio?.pause(); if (ytReady) yt.pauseVideo(); return; }
+  const fallback = () => { useYT = true; loadYouTube(); if (ytReady) yt.playVideo(); };
+  if (!audio) return fallback();
+  audio.play().catch(fallback);
+}
 
 function Music({on, setOn}) {
   const [failed, setFailed] = useState(false);
-  useEffect(() => { loadYouTube(); const f = () => setFailed(true); window.addEventListener('yt-failed', f); return () => window.removeEventListener('yt-failed', f); }, []);
+  useEffect(() => { const f = () => setFailed(true); window.addEventListener('yt-failed', f); return () => window.removeEventListener('yt-failed', f); }, []);
   // soft chime melody only if YouTube could not play
   useEffect(() => {
     if (!on || !failed) return;
