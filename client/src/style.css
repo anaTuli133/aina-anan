@@ -335,3 +335,7 @@ header::after{bottom:0;right:0;rotate:180deg}
 /* Guest count: true circles at every screen size */
 #rsvp.ref .pills{max-width:310px}
 #rsvp.ref .pills button{width:100%;height:auto;min-width:0;min-height:0;aspect-ratio:1;padding:0;border-radius:50%}
+
+/* Menu slides away while scrolling down, returns on scroll up */
+nav{transition:transform .35s ease,opacity .35s ease}
+nav.hide:not(:focus-within){transform:translateY(-160%);opacity:0;pointer-events:none}
