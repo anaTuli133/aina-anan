@@ -5,7 +5,7 @@ import icons from './icons.js';
 import './style.css';
 
 const pic = n => `/pictures/${n}.jpg`;
-const gallery = ['festive-split','happy-place','rain-dance','umbrella','sweet-look','floral-circles','portraits','movie-night','sleepy'];
+const gallery = ['happy-place','festive-split','rain-dance','sweet-look','umbrella','floral-circles','movie-night','portraits','sleepy'];
 const place = encodeURIComponent(`${c.venue} ${c.area}`);
 const maps = 'https://www.google.com/maps/search/?api=1&query=' + place;
 const directions = 'https://www.google.com/maps/dir/?api=1&destination=' + place;
