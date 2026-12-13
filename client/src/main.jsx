@@ -146,7 +146,7 @@ function Story() {
     <svg viewBox="0 0 100 60" preserveAspectRatio="none"><path pathLength="1" d="M21 0C21 40 50 20 50 60"/><path pathLength="1" d="M79 0C79 40 50 20 50 60"/></svg>
     <span>♥</span>
   </div>
-  <div className="flips"><Flip name="Anan" icon="📖" line="Quiet, studious & calm"/><Flip name="Aina" icon="✨" line="Lively, creative & full of hobbies"/></div>
+  <div className="flips"><Flip name="Anan" icon="📖" line="Quiet, studious & calm"/><Flip name="Aina" icon="💃🏻" line="Lively, creative & full of hobbies"/></div>
   <div className="meet"><img loading="lazy" src="/pictures/story/meet.jpg" alt="The two meet at AUST over a cup of coffee"/><span className="aust">AUST</span><p className="opp">Opposite poles, one miraculous hello</p><i className="dash"/>
     <img className="final" loading="lazy" src="/pictures/story/forever.jpg" alt="Aina and Anan as bride and groom"/><p className="script fe">Forever Begins – Alhamdulillah</p>
     <button type="button" className="dua" onClick={dua}>Send your dua 🤲</button></div>
