@@ -148,7 +148,7 @@ function Story() {
     <svg viewBox="0 0 100 60" preserveAspectRatio="none"><path pathLength="1" d="M21 0C21 40 50 20 50 60"/><path pathLength="1" d="M79 0C79 40 50 20 50 60"/></svg>
     <span>♥</span>
   </div>
-  <div className="flips"><Flip name="Anan" icon="📖" line="Quiet, studious & calm"/><Flip name="Aina" icon="💃🏻" line="Lively, creative & full of hobbies"/></div>
+  <div className="flips"><Flip name="Anan" icon="📖" line="Quiet, studious & calm"/><Flip name="Aina" icon="✨" line="Lively, creative & full of hobbies"/></div>
   <div className="meet"><img loading="lazy" src="/pictures/story/meet.jpg" alt="The two meet at AUST over a cup of coffee"/><span className="aust">AUST</span><p className="opp">Opposite poles, one miraculous hello</p><i className="dash"/>
     <img className="final" loading="lazy" src="/pictures/story/forever.jpg" alt="Aina and Anan as bride and groom"/><p className="script fe">Forever Begins – Alhamdulillah</p>
     <button type="button" className="dua" onClick={dua}>Send your dua 🤲</button></div>
@@ -249,7 +249,7 @@ function Cover({stage, onOpen, canvasRef, sealRef}) {
   return <div className={'cover' + (stage >= 1 ? ' burst' : '') + (stage >= 2 ? ' open' : '') + (stage >= 3 ? ' gone' : '')} inert={stage ? '' : undefined}>
     <Door side="l"/><Door side="r"/><div className="seam"/>
     <div className="welcome"><div className="plate"><h2 className="script">Welcome</h2><p>Tap the seal to open our invitation</p></div></div>
-    <div className="seal-wrap"><button ref={sealRef} className="seal" onClick={onOpen} aria-label="Open the invitation"><span>A &amp; A</span></button></div>
+    <div className="seal-wrap"><button ref={sealRef} className="seal" onClick={onOpen} aria-label="Open the invitation"><Mono/></button></div>
     <canvas ref={canvasRef} className="confetti" aria-hidden="true"/>
   </div>;
 }
@@ -283,7 +283,6 @@ function App() {
       <nav>{['story','venue','gallery','rsvp'].map(x => <a key={x} href={'#' + x}>{x === 'rsvp' ? 'RSVP' : x[0].toUpperCase() + x.slice(1)}</a>)}</nav>
       <header>
         <div className="inv">
-          <Mono/>
           <p className="inv-ar" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ</p>
           <p className="inv-en">In the name of Allah, the Most Gracious, the Most Merciful</p>
           <p className="inv-line">Together with their families</p>

@@ -317,7 +317,7 @@ header::before{top:0;left:0}
 header::after{bottom:0;right:0;rotate:180deg}
 .inv{position:relative;z-index:1;padding-top:96px}
 .formal{display:flex;flex-direction:column;align-items:center;margin:22px 0 26px;font-weight:400}
-.formal .n{font:400 clamp(2.1rem,9.6vw,3.6rem)/1.4 Parisienne,cursive;color:var(--gold)}
+.formal .n{font:400 clamp(1.75rem,9.6vw,3.6rem)/1.4 Parisienne,cursive;color:var(--gold)}
 .formal .par{font:400 clamp(.72rem,2.8vw,.85rem)/1.9 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6d4a40}
 .formal .heart{font-size:1.3rem;color:var(--gold);margin:14px 0 6px}
 .mono{display:flex;justify-content:center;align-items:center;margin:0 auto 20px;color:#6b2f47;font:400 2rem Marcellus,serif}
@@ -326,3 +326,12 @@ header::after{bottom:0;right:0;rotate:180deg}
 .inv .count div{max-width:74px;padding:12px 0 8px;border-radius:40px 40px 10px 10px}
 .inv .count div>*:first-child{font-size:1.35rem}
 .inv .count div>*:last-child{font-size:.68rem}
+
+/* Gate seal uses the A&A monogram; card starts with Bismillah */
+.cover .seal{background:radial-gradient(circle,#fffaf4 60%,#fbe6ea);border:2px solid #c9a45c;text-shadow:none}
+.seal .mono{margin:0;font-size:2rem}
+.inv{padding-top:64px}
+
+/* Guest count: true circles at every screen size */
+#rsvp.ref .pills{max-width:310px}
+#rsvp.ref .pills button{width:100%;height:auto;min-width:0;min-height:0;aspect-ratio:1;padding:0;border-radius:50%}
