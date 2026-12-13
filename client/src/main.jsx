@@ -10,6 +10,8 @@ const place = encodeURIComponent(`${c.venue} ${c.area}`);
 const maps = 'https://www.google.com/maps/search/?api=1&query=' + place;
 const directions = 'https://www.google.com/maps/dir/?api=1&destination=' + place;
 
+const Mono = () => <div className="mono" role="img" aria-label="A and A monogram"><span>A</span><i>&amp;</i><span>A</span></div>;
+
 function Countdown() {
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
@@ -281,13 +283,16 @@ function App() {
       <nav>{['story','venue','gallery','rsvp'].map(x => <a key={x} href={'#' + x}>{x === 'rsvp' ? 'RSVP' : x[0].toUpperCase() + x.slice(1)}</a>)}</nav>
       <header>
         <div className="inv">
+          <Mono/>
           <p className="inv-ar" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ</p>
           <p className="inv-en">In the name of Allah, the Most Gracious, the Most Merciful</p>
           <p className="inv-line">Together with their families</p>
-          <h1 className="duo" aria-label="Aina and Anan">
-            {[[c.brideShort, c.brideParents], null, [c.groomShort, c.groomParents]].map((x, i) => x
-              ? <span className="p" key={i}><span className="n">{x[0]}</span><span className="par">{x[1].split(' & ')[0]}<br/>&amp; {x[1].split(' & ')[1]}</span></span>
-              : <span className="mid-and" key={i} aria-hidden="true"><i/><b>♥</b>and<i/></span>)}
+          <h1 className="formal">
+            <span className="n">{c.bride}</span>
+            <span className="par">Daughter of<br/>{c.brideParents.replace('D/O ', '').split(' & ')[0]}<br/>&amp; {c.brideParents.split(' & ')[1]}</span>
+            <span className="heart" aria-label="and">♥</span>
+            <span className="n">{c.groom}</span>
+            <span className="par">Son of<br/>{c.groomParents.replace('S/O ', '').split(' & ')[0]}<br/>&amp; {c.groomParents.split(' & ')[1]}</span>
           </h1>
           <p className="inv-line">cordially invite you to celebrate their wedding</p>
           <p className="inv-date">{c.dateText}</p>
@@ -309,6 +314,7 @@ function App() {
       <Venue/>
 
       <section id="gallery">
+        <Mono/>
         <h2>Our little moments</h2>
         <div className="gallery">{gallery.map((n, i) => <button key={n} onClick={() => setZoom(i)}><img loading="lazy" src={pic(n)} alt={'Open picture: ' + n.replace('-', ' ')}/></button>)}</div>
       </section>
@@ -319,7 +325,7 @@ function App() {
       </section>
 
       <section id="rsvp" className="ref"><h2 className="script">RSVP</h2><p className="sub">Your presence and your dua will make our day complete.<br/>Please let us know if you can join us.</p><Rsvp/></section>
-      <footer><img className="foot-art" loading="lazy" src="/pictures/couple-footer.jpg" alt=""/><p className="script">Aina &amp; Anan</p><p>03 . 01 . 2027, with love and gratitude</p></footer>
+      <footer><img className="foot-art" loading="lazy" src="/pictures/couple-footer.jpg" alt=""/><Mono/><p>03 . 01 . 2027, with love and gratitude</p></footer>
     </main>
 
     <dialog ref={dlg} onClose={() => setZoom(null)} onClick={e => e.target === dlg.current && setZoom(null)}

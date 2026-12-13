@@ -309,3 +309,20 @@ body h2,#story.ref h2.script,#rsvp.ref h2.script,#rsvp.ref .thanks .script{font-
 .burst i{position:absolute;bottom:-40px;font-style:normal;font-size:1.5rem;animation:rise 1.4s ease-out both}
 @keyframes rise{to{transform:translateY(-85vh) rotate(40deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){#story .dash{transform:none}.join path{clip-path:none}.join span{scale:1}.flip .in{transition:none}}
+
+/* ---------- Formal names, monogram, floral corners, smaller countdown ---------- */
+header{position:relative;background:linear-gradient(180deg,#fdf1f2,#fbe6ea 55%,#fff8f1)}
+header::before,header::after{content:"";position:absolute;width:clamp(80px,22vw,170px);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20140%20140%27%3E%3Cellipse%20cx%3D%2792%27%20cy%3D%2718%27%20rx%3D%2717%27%20ry%3D%277%27%20fill%3D%27%23a9bda0%27%20transform%3D%27rotate%28-12%2092%2018%29%27/%3E%3Cellipse%20cx%3D%2770%27%20cy%3D%2748%27%20rx%3D%2717%27%20ry%3D%277%27%20fill%3D%27%23a9bda0%27%20transform%3D%27rotate%2830%2070%2048%29%27/%3E%3Cellipse%20cx%3D%2720%27%20cy%3D%2794%27%20rx%3D%2717%27%20ry%3D%277%27%20fill%3D%27%23a9bda0%27%20transform%3D%27rotate%28100%2020%2094%29%27/%3E%3Cellipse%20cx%3D%27116%27%20cy%3D%278%27%20rx%3D%2717%27%20ry%3D%277%27%20fill%3D%27%23a9bda0%27%20transform%3D%27rotate%288%20116%208%29%27/%3E%3Cellipse%20cx%3D%278%27%20cy%3D%27120%27%20rx%3D%2717%27%20ry%3D%277%27%20fill%3D%27%23a9bda0%27%20transform%3D%27rotate%2880%208%20120%29%27/%3E%3Cellipse%20cx%3D%2752%27%20cy%3D%2766%27%20rx%3D%2717%27%20ry%3D%277%27%20fill%3D%27%23a9bda0%27%20transform%3D%27rotate%2845%2052%2066%29%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%2728%27%20fill%3D%27%23f0bfca%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%2717.36%27%20fill%3D%27%23e8a7b7%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%277.840000000000001%27%20fill%3D%27%23d98da0%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2716%27%20r%3D%2716%27%20fill%3D%27%23f0bfca%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2716%27%20r%3D%279.92%27%20fill%3D%27%23e8a7b7%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2716%27%20r%3D%274.48%27%20fill%3D%27%23d98da0%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2766%27%20r%3D%2717%27%20fill%3D%27%23f0bfca%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2766%27%20r%3D%2710.54%27%20fill%3D%27%23e8a7b7%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2766%27%20r%3D%274.760000000000001%27%20fill%3D%27%23d98da0%27/%3E%3C/svg%3E") center/contain no-repeat;opacity:.75;pointer-events:none}
+header::before{top:0;left:0}
+header::after{bottom:0;right:0;rotate:180deg}
+.inv{position:relative;z-index:1;padding-top:96px}
+.formal{display:flex;flex-direction:column;align-items:center;margin:22px 0 26px;font-weight:400}
+.formal .n{font:400 clamp(2.1rem,9.6vw,3.6rem)/1.4 Parisienne,cursive;color:var(--gold)}
+.formal .par{font:400 clamp(.72rem,2.8vw,.85rem)/1.9 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6d4a40}
+.formal .heart{font-size:1.3rem;color:var(--gold);margin:14px 0 6px}
+.mono{display:flex;justify-content:center;align-items:center;margin:0 auto 20px;color:#6b2f47;font:400 2rem Marcellus,serif}
+.mono i{font:400 3.6rem/1 Parisienne,cursive;color:var(--gold);margin:0 -2px}
+.inv .count{gap:8px}
+.inv .count div{max-width:74px;padding:12px 0 8px;border-radius:40px 40px 10px 10px}
+.inv .count div>*:first-child{font-size:1.35rem}
+.inv .count div>*:last-child{font-size:.68rem}
