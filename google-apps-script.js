@@ -1,4 +1,5 @@
-// Google Sheet e paste korar script (Extensions > Apps Script)
+// Google Apps Script web app that stores RSVPs in a Google Sheet.
+// Paste it into Extensions > Apps Script, then deploy it as a web app (see README).
 const HEADERS = ['Date & Time', 'Full Name', 'Phone / Email', 'Side', 'Attending', 'Guests', 'Wishes', 'Kobul guess', 'Excited for'];
 
 function doPost(e) {
@@ -19,7 +20,7 @@ function doPost(e) {
       sum.setColumnWidth(1, 200);
     }
     const guests = d.guests === '5+' ? 5 : Number(d.guests) || 0;
-    // leading ' keeps phone numbers like 017... from losing the zero
+    // A leading apostrophe stops Sheets from dropping the zero in numbers like 017...
     const contact = d.contact ? "'" + d.contact : '';
     sh.appendRow([d.time, d.name, contact, d.side, d.attending, guests, d.note, d.guess || '', d.looking || '']);
     return ContentService.createTextOutput(JSON.stringify({ok: true})).setMimeType(ContentService.MimeType.JSON);

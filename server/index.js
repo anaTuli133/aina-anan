@@ -7,11 +7,11 @@ import {fileURLToPath} from 'url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(root, 'data');
-const jsonFile = path.join(dataDir, 'rsvp.json');   // master copy
-const xlsxFile = path.join(dataDir, 'rsvp.xlsx');   // Excel copy
-// ===== Excel password (key) =====
-// Eta holo guest list download korar password. Nijer moto kore bodlan (shudhu english letter/number, space chara).
-// Host e ADMIN_KEY set korle seta-i use hobe.
+const jsonFile = path.join(dataDir, 'rsvp.json'); // source of truth
+const xlsxFile = path.join(dataDir, 'rsvp.xlsx'); // Excel copy, rewritten after every RSVP
+
+// Password for downloading the guest list at /admin.
+// Set the ADMIN_KEY environment variable in production; the fallback below is for local use only.
 const KEY = process.env.ADMIN_KEY || 'aina-anan-2027';
 const PORT = process.env.PORT || 8000;
 
@@ -35,7 +35,7 @@ function workbook(rows) {
   return wb;
 }
 
-let queue = Promise.resolve(); // one write at a time
+let queue = Promise.resolve(); // serialises writes so concurrent RSVPs cannot overwrite each other
 app.post('/api/rsvp', (req, res) => {
   const b = req.body || {};
   const text = (v, n) => String(v ?? '').trim().slice(0, n);
@@ -56,7 +56,7 @@ app.post('/api/rsvp', (req, res) => {
     const rows = [...await load(), row];
     await fs.writeFile(jsonFile + '.tmp', JSON.stringify(rows, null, 2));
     await fs.rename(jsonFile + '.tmp', jsonFile);
-    // if the Excel file is open on this PC the write fails; data stays safe in JSON
+    // The .xlsx write fails while the file is open in Excel; the RSVP is already safe in the JSON file
     await workbook(rows).xlsx.writeFile(xlsxFile).catch(e => console.warn('Excel busy:', e.message));
     res.json({ok: true});
   }).catch(e => { console.error(e); res.status(500).json({error: 'Could not save. Please try again.'}); });
@@ -69,11 +69,11 @@ app.get('/api/rsvp/export', async (req, res) => {
   res.end();
 });
 
-// Simple page: /admin  -> password diye Excel download
+// Minimal admin page: enter the password to download the guest list as Excel
 app.get('/admin', (req, res) => res.type('html').send(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>RSVP Excel</title>
 <body style="font-family:sans-serif;max-width:420px;margin:60px auto;padding:0 20px;text-align:center;color:#553844">
 <h2 style="color:#6b2f47">Guest list (Excel)</h2>
-<p>Password din, tarpor download korun.</p>
+<p>Enter the password, then download.</p>
 <form onsubmit="event.preventDefault();location.href='/api/rsvp/export?key='+encodeURIComponent(this.k.value.trim())">
 <input name="k" type="password" placeholder="Password" style="padding:12px;width:100%;border:1px solid #ccc;border-radius:10px;font-size:16px" required>
 <button style="margin-top:14px;padding:12px 28px;border:0;border-radius:30px;background:#6b2f47;color:#fff;font-size:16px;cursor:pointer">Download Excel</button>

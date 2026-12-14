@@ -1,5 +1,5 @@
-// Vercel serverless function: guest RSVP -> Google Sheet (via Apps Script)
-// SHEET_URL = Google Apps Script "Web app" URL (Vercel > Settings > Environment Variables)
+// Vercel serverless function: validates an RSVP and forwards it to a Google Sheet through an Apps Script web app.
+// Requires the SHEET_URL environment variable (Vercel > Settings > Environment Variables).
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({error: 'Method not allowed'});
   const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});

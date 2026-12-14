@@ -44,7 +44,7 @@ dialog img{max-height:76vh;margin:auto}dialog button{margin:10px 6px 0;border:0;
 .invites a{width:min(420px,92%)}
 .yt-box{position:fixed;left:-9999px;top:0;width:200px;height:200px;overflow:hidden;opacity:0;pointer-events:none}
 
-/* Opening doors cover */
+/* ---------- Opening doors cover ---------- */
 .cover{position:fixed;inset:0;z-index:20;overflow:hidden;perspective:1800px;transition:opacity 1s ease,visibility 1s}
 .cover::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#fbf1d2,#f3e3b6);transition:opacity 1.4s ease .2s}
 .cover.open::before{opacity:0}
@@ -117,7 +117,7 @@ dialog img{max-height:76vh;margin:auto}dialog button{margin:10px 6px 0;border:0;
 @media(max-width:900px){.loc{grid-template-columns:1fr;gap:28px}.mapart{max-width:460px;width:100%;margin:auto}}
 @media(max-width:480px){.mapart{border-radius:150px 150px 24px 24px}.loc-info h3{font-size:1.9rem}}
 
-/* ---------- card, story, RSVP ---------- */
+/* ---------- Couple card, story and RSVP ---------- */
 .ref{
   --blush:#f7dfe4; --blush-deep:#e9a9b8; --ivory:#fffaf2; --cream:#f8efe1;
   --sage:#9fb59a; --sage-deep:#5f7b5c; --lav:#e3d9f1; --gold:#c9a45c; --gold-light:#ecd9a4;
@@ -240,7 +240,7 @@ dialog img{max-height:76vh;margin:auto}dialog button{margin:10px 6px 0;border:0;
 .ref .send{border:0;border-radius:999px;padding:18px 48px;background:linear-gradient(135deg,#d2b26a,#a8832f,#c9a45c);color:#fff;font:600 .9rem Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .ref .thanks .script{color:var(--gold)}
 
-/* ---------- Soft invitation opening ---------- */
+/* ---------- Invitation opening animation ---------- */
 body{background:linear-gradient(180deg,#f8e1e6 0,#fcefee 900px,#fffaf4 45%,#f4eef8 75%,#f9e5e9 100%)}
 .inv{max-width:640px;margin:auto;padding:44px 14px 56px;text-align:center;color:#553844}
 .inv-ar{font:400 clamp(1.6rem,7.6vw,3.7rem)/1.9 Amiri,serif;color:var(--plum)}
@@ -258,7 +258,7 @@ body{background:linear-gradient(180deg,#f8e1e6 0,#fcefee 900px,#fffaf4 45%,#f4ee
 .art{max-width:440px;margin:48px auto 0;padding:64px 16px 16px;background:#fbf3e4;border-radius:999px 999px 28px 28px;box-shadow:0 0 0 7px #fffaf2,0 0 0 8.5px #c9a45c,0 24px 50px -12px #78552866}
 .art img{width:100%}
 
-/* ---------- Dress code (same as reference) ---------- */
+/* ---------- Dress code notice ---------- */
 .dress2{display:flex;gap:22px;align-items:center;max-width:760px;margin:52px auto 0;padding:26px;border:1.5px solid #c9a45c;border-radius:26px;background:linear-gradient(135deg,#fff6d6e6,#f7dfe4d9);color:#3a2c33;font:400 1rem/1.75 Poppins,sans-serif;animation:halo 3.2s ease-in-out infinite}
 .dress2>svg{flex:none;width:92px;height:92px}
 .dress2 h3{font:400 1.45rem/1.3 'Playfair Display',serif;color:#b3101a;margin-bottom:4px}
@@ -270,12 +270,12 @@ body{background:linear-gradient(180deg,#f8e1e6 0,#fcefee 900px,#fffaf4 45%,#f4ee
 @media(max-width:520px){.dress2{flex-direction:column;text-align:center}.dress2 .dots{justify-content:center}}
 .foot-art{width:min(86%,300px);margin:0 auto 14px;padding:10px;border-radius:28px;background:#fff}
 
-/* Our Story + RSVP headings match "Venue and schedule" */
+/* Our Story and RSVP headings share the Venue heading style */
 #story.ref h2.script,#rsvp.ref h2.script{font:600 clamp(2.2rem,6vw,3.4rem)/1.2 'Cormorant Garamond',serif;color:#6b2f47;background:none;-webkit-text-fill-color:currentColor;animation:none;filter:none;margin:0 0 34px;padding:0}
 #story.ref h2.script::before,#rsvp.ref h2.script::before{content:none}
 #story.ref h2.script::after,#rsvp.ref h2.script::after{content:"✦";display:block;width:auto;height:auto;margin:10px auto 0;background:none;color:#c9a24f;font:400 .8rem/1 Jost,sans-serif;-webkit-text-fill-color:currentColor}
 
-/* ---------- Pastel refresh: headings, RSVP controls, story ---------- */
+/* ---------- Pastel theme: headings, RSVP controls, story ---------- */
 h2::after,#rsvp.ref h2::after,#story.ref h2.script::after,#rsvp.ref h2.script::after{content:none}
 body h2,#story.ref h2.script,#rsvp.ref h2.script,#rsvp.ref .thanks .script{font-family:Marcellus,serif;font-weight:400;color:#6b2f47;background:none;-webkit-text-fill-color:currentColor;animation:none;filter:none;text-shadow:none;letter-spacing:.03em}
 #rsvp.ref .thanks .script{font-size:clamp(2.2rem,8vw,3rem);margin-bottom:10px}
@@ -310,7 +310,7 @@ body h2,#story.ref h2.script,#rsvp.ref h2.script,#rsvp.ref .thanks .script{font-
 @keyframes rise{to{transform:translateY(-85vh) rotate(40deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){#story .dash{transform:none}.join path{clip-path:none}.join span{scale:1}.flip .in{transition:none}}
 
-/* ---------- Formal names, monogram, floral corners, smaller countdown ---------- */
+/* ---------- Formal names, monogram, floral corners, countdown ---------- */
 header{position:relative;background:linear-gradient(180deg,#fdf1f2,#fbe6ea 55%,#fff8f1)}
 header::before,header::after{content:"";position:absolute;width:clamp(80px,22vw,170px);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20140%20140%27%3E%3Cellipse%20cx%3D%2792%27%20cy%3D%2718%27%20rx%3D%2717%27%20ry%3D%277%27%20fill%3D%27%23a9bda0%27%20transform%3D%27rotate%28-12%2092%2018%29%27/%3E%3Cellipse%20cx%3D%2770%27%20cy%3D%2748%27%20rx%3D%2717%27%20ry%3D%277%27%20fill%3D%27%23a9bda0%27%20transform%3D%27rotate%2830%2070%2048%29%27/%3E%3Cellipse%20cx%3D%2720%27%20cy%3D%2794%27%20rx%3D%2717%27%20ry%3D%277%27%20fill%3D%27%23a9bda0%27%20transform%3D%27rotate%28100%2020%2094%29%27/%3E%3Cellipse%20cx%3D%27116%27%20cy%3D%278%27%20rx%3D%2717%27%20ry%3D%277%27%20fill%3D%27%23a9bda0%27%20transform%3D%27rotate%288%20116%208%29%27/%3E%3Cellipse%20cx%3D%278%27%20cy%3D%27120%27%20rx%3D%2717%27%20ry%3D%277%27%20fill%3D%27%23a9bda0%27%20transform%3D%27rotate%2880%208%20120%29%27/%3E%3Cellipse%20cx%3D%2752%27%20cy%3D%2766%27%20rx%3D%2717%27%20ry%3D%277%27%20fill%3D%27%23a9bda0%27%20transform%3D%27rotate%2845%2052%2066%29%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%2728%27%20fill%3D%27%23f0bfca%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%2717.36%27%20fill%3D%27%23e8a7b7%27/%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%277.840000000000001%27%20fill%3D%27%23d98da0%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2716%27%20r%3D%2716%27%20fill%3D%27%23f0bfca%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2716%27%20r%3D%279.92%27%20fill%3D%27%23e8a7b7%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2716%27%20r%3D%274.48%27%20fill%3D%27%23d98da0%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2766%27%20r%3D%2717%27%20fill%3D%27%23f0bfca%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2766%27%20r%3D%2710.54%27%20fill%3D%27%23e8a7b7%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2766%27%20r%3D%274.760000000000001%27%20fill%3D%27%23d98da0%27/%3E%3C/svg%3E") center/contain no-repeat;opacity:.75;pointer-events:none}
 header::before{top:0;left:0}
@@ -327,21 +327,21 @@ header::after{bottom:0;right:0;rotate:180deg}
 .inv .count div>*:first-child{font-size:1.35rem}
 .inv .count div>*:last-child{font-size:.68rem}
 
-/* Gate seal uses the A&A monogram; card starts with Bismillah */
+/* The seal uses the A&A monogram; the invitation card opens with Bismillah */
 .cover .seal{background:radial-gradient(circle,#fffaf4 60%,#fbe6ea);border:2px solid #c9a45c;text-shadow:none}
 .seal .mono{margin:0;font-size:2rem}
 .inv{padding-top:64px}
 
-/* Guest count: true circles at every screen size */
+/* Guest count buttons stay perfectly round on every screen size */
 #rsvp.ref .pills{max-width:310px}
 #rsvp.ref .pills button{width:100%;height:auto;min-width:0;min-height:0;aspect-ratio:1;padding:0;border-radius:50%}
 
 
-/* Fixed solid top bar: content scrolls below it, never through it */
+/* Fixed top bar: content scrolls underneath it */
 nav{position:sticky;top:0;z-index:15;width:100%;max-width:none;margin:0;border-radius:0;border:0;border-bottom:1px solid #e6d3a3;background:#fff8f3;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 4px 14px -10px #6b2f4766;padding:calc(8px + env(safe-area-inset-top,0px)) 6px 8px}
 html{scroll-padding-top:64px}
 
-/* Menu: links in a row on wide screens; logo + menu button on phones */
+/* Menu: links in a row on wide screens, logo and menu button on phones */
 .links{display:flex;gap:6px}
 .logo,.burger{display:none;border:0;background:none;padding:0;cursor:pointer}
 @media(max-width:640px){
@@ -358,7 +358,7 @@ html{scroll-padding-top:64px}
   nav .links a{display:block;padding:12px 18px;text-align:center;font-size:1.05rem}
 }
 
-/* ---- Couple art: bor-kone hete ashe, hatu gere ful dey, kone lojja pay, hashi mukhe ful ney ---- */
+/* ---------- Couple illustration: walk in, bouquet, shy smile ---------- */
 .art{overflow:hidden}
 .duo{position:relative;aspect-ratio:640/530;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .duo .stage{position:absolute;inset:0}
@@ -371,21 +371,21 @@ html{scroll-padding-top:64px}
 .duo.done .gs,.duo.done .bm{opacity:1}
 .duo .fl{transform:scaleX(-1)}
 .duo .wd{transform-origin:50% 100%}
-/* 1) hete ashe */
+/* 1) Both walk in */
 .duo.go .gw{animation:gWalk 2.3s cubic-bezier(.3,.55,.45,1) both,vanish .12s linear var(--t1) forwards}
 .duo.go .bw{animation:bWalk 2.3s cubic-bezier(.3,.55,.45,1) .5s both,vanish .12s linear var(--t1) forwards}
 .duo.go .gw .wd{animation:waddle .38s ease-in-out 6}
 .duo.go .bw .wd{animation:waddle .38s ease-in-out .5s 6}
-/* 2) bor hatu gere ful dey, kone chomke jay */
+/* 2) Groom kneels with the bouquet, bride is surprised */
 .duo.go .gk{transform-origin:50% 100%;animation:popIn .5s ease-out var(--t1) both,vanish .12s linear var(--t2) forwards}
 .duo.go .bs{transform-origin:50% 100%;animation:popIn .5s ease-out var(--t1) both,vanish .2s ease var(--t1b) forwards}
-/* 3) kone lojja pay */
+/* 3) Bride turns shy */
 .duo.go .bh{transform-origin:50% 100%;animation:swapIn .3s ease-out var(--t1b) both,vanish .2s ease var(--t2) forwards}
-/* 4) kone hashi mukhe ful ney, bor uthe dnaray */
+/* 4) Bride smiles holding the flowers, groom stands up */
 .duo.go .gs{transform-origin:50% 100%;animation:popIn .55s cubic-bezier(.3,1.5,.5,1) var(--t2) both}
 .duo.go .bm{transform-origin:50% 100%;animation:popIn .55s cubic-bezier(.3,1.5,.5,1) calc(var(--t2) + .05s) both}
 .duo.go .gs .wd,.duo.go .bm .wd{animation:breathe 3.4s ease-in-out calc(var(--t2) + 1s) infinite alternate}
-/* loop: shesh pose halka fade out hoye abar shuru */
+/* Loop: the final pose fades out before the scene restarts */
 .duo.out .gw,.duo.out .bw{opacity:0}
 .duo.out .gs,.duo.out .bm{animation:vanish .55s ease forwards;opacity:1}
 .duo.out .gs .wd,.duo.out .bm .wd{animation:none}
@@ -396,7 +396,7 @@ html{scroll-padding-top:64px}
 @keyframes popIn{0%{opacity:0;transform:scale(.88) translateY(3%)}55%{opacity:1;transform:scale(1.035)}100%{opacity:1;transform:none}}
 @keyframes swapIn{0%{opacity:0;transform:scale(.97)}100%{opacity:1;transform:none}}
 @keyframes breathe{from{transform:scale(1,1)}to{transform:scale(1.006,1.012)}}
-/* petal/heart effects */
+/* Petal and heart effects */
 .cburst{position:absolute;left:67%;top:47%;width:0;height:0;z-index:3;pointer-events:none}
 .cburst i{position:absolute;left:-6px;top:-8px;width:11px;height:15px;border-radius:100% 0 100% 0;background:#e98aa3;opacity:0;animation:confet 1.8s cubic-bezier(.15,.7,.3,1) both}
 .cburst i:nth-child(3n){background:#f4b6c4}.cburst i:nth-child(3n+1){background:#d9697f}

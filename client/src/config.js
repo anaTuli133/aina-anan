@@ -1,4 +1,4 @@
-// Edit all wedding details here
+// All wedding details shown on the site live here. Edit this file to reuse the template.
 export default {
   bride: 'Fabbiha Tahsin Prova', groom: 'Khandoker Kafi Anan',
   brideShort: 'Aina', groomShort: 'Anan',

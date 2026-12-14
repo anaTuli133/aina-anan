@@ -12,12 +12,19 @@ const directions = 'https://www.google.com/maps/dir/?api=1&destination=' + place
 
 const Mono = () => <div className="mono" role="img" aria-label="A and A monogram"><span>A</span><i>&amp;</i><span>A</span></div>;
 
-// Bor (bam theke) ar kone (dan theke) hete ashe -> bor hatu gere ful dey, kone chomke jay (T1)
-// -> kone lojja pay (T1B) -> kone hashi mukhe ful ney, bor uthe dnaray (T2).
-// Scroll e dekha gele ekbar cholbe; tap korle abar. Shomoy (second) bodlate T1/T1B/T2 bodlan.
-const T1 = 3.05, T1B = 4.5, T2 = 5.85, LOOP_GAP = 5; // LOOP_GAP = shesh howar por koto sec thame thakbe
-const SW = 640, SH = 530, GROUND = 516; // stage size & ground line (sheet pixels)
-// x = stage left, w/h = sprite size, dy = ground theke koto nichu (kone-r hem ektu nichu)
+// ---------- Couple illustration ----------
+// Animated scene: the groom walks in from the left and the bride from the right.
+// The groom kneels and offers a bouquet (T1), the bride is surprised and then shy (T1B),
+// and finally she holds the flowers with a smile while he stands up (T2).
+// The scene plays when it scrolls into view, resets when it leaves, and loops with a pause.
+// Tap it to replay. All times are in seconds.
+const T1 = 3.05, T1B = 4.5, T2 = 5.85;
+const LOOP_GAP = 5; // seconds to hold the final pose before the loop restarts
+
+// Sprite layout, in pixels of a SW x SH stage. GROUND is the y position of the floor.
+const SW = 640, SH = 530, GROUND = 516;
+// x = left edge, w/h = sprite size, dy = how far below the ground line the sprite sits
+// (the bride's hem hangs a few pixels lower than the groom's shoes).
 const SP = {
   gw: {src: 'groom-walk', x: 7, w: 253, h: 496, dy: 0},
   bw: {src: 'bride-walk', x: 289, w: 281, h: 473, dy: 6},
@@ -27,9 +34,12 @@ const SP = {
   gs: {src: 'groom-stand', x: 140, w: 165, h: 483, dy: 0},
   bm: {src: 'bride-smile', x: 368, w: 231, h: 491, dy: 6},
 };
-const BRIDE = .92; // bride sprites ektu choto (groom-er soman dekhate), kendro thik rekhe
+const BRIDE = .92; // scale for the bride sprites so she does not look taller than the groom
+
+// Converts a sprite key to percentage-based CSS position, scaling the bride around her centre.
 const at = k => { const s = SP[k], f = k[0] === 'b' ? BRIDE : 1, w = s.w * f;
   return {left: (s.x + (s.w - w) / 2) / SW * 100 + '%', width: w / SW * 100 + '%', bottom: (SH - GROUND - s.dy) / SH * 100 + '%'}; };
+// Hearts and petals that burst out when the bride takes the flowers
 const BURST = Array.from({length: 16}, (_, i) => {
   const a = (i / 16) * Math.PI * 2 + (i % 2 ? .25 : 0), d = 60 + (i * 37) % 70;
   return {dx: Math.round(Math.cos(a) * d), dy: Math.round(Math.sin(a) * d * .8 - 40), r: (i * 53) % 360, t: i % 4 === 0 ? 'h' : 'p', del: (i % 5) * .05};
@@ -41,7 +51,7 @@ function CoupleArt() {
   const [run, setRun] = useState(0);
   const reduced = useRef(phase === 'done');
   const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
-  // shuru theke chalu -> shesh hoye LOOP_GAP sec thame -> halka fade -> abar shuru (loop)
+  // Play from the start, hold the final pose for LOOP_GAP seconds, fade out, then play again
   const start = () => {
     clear(); live.current = true;
     setRun(r => r + 1); setPhase('go');
@@ -50,7 +60,7 @@ function CoupleArt() {
       setTimeout(start, (T2 + .6 + LOOP_GAP + .6) * 1000),
     ];
   };
-  // screen e ashle shuru, screen theke berole reset (abar ashle 1st theke)
+  // Start when at least 45% of the scene is visible; reset once it leaves the screen
   useEffect(() => {
     if (reduced.current) return;
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -97,9 +107,11 @@ function Countdown() {
     .map(([l, v]) => <div key={l}><b>{Math.floor(v)}</b><span>{l}</span></div>)}</div>;
 }
 
-// Background music from YouTube (hidden player). Starts when the guest taps the seal.
+// ---------- Background music ----------
+// Plays /music.mp3 when the guest taps the seal. If the browser refuses to play the file,
+// a hidden YouTube player is used as a fallback.
 const YT_ID = '7HDmBvgjASQ';
-let yt = null, ytReady = false, ytWanted = false, ytFailed = false;
+let yt = null, ytReady = false, ytWanted = false;
 function loadYouTube() {
   if (window.YT?.Player || document.getElementById('yt-api')) return;
   const t = document.createElement('script'); t.id = 'yt-api'; t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t);
@@ -110,19 +122,18 @@ window.onYouTubeIframeAPIReady = () => {
     playerVars: {playsinline: 1, controls: 0, disablekb: 1, rel: 0, modestbranding: 1},
     events: {
       onReady: () => { ytReady = true; yt.setVolume(70); if (ytWanted) yt.playVideo(); },
-      onStateChange: e => { if (e.data === 0) { yt.seekTo(0); yt.playVideo(); } }, // loop
-      onError: () => { ytFailed = true; window.dispatchEvent(new Event('yt-failed')); }
+      onStateChange: e => { if (e.data === 0) { yt.seekTo(0); yt.playVideo(); } }, // loop the video
+      onError: () => window.dispatchEvent(new Event('yt-failed'))
     }
   });
 };
-// call this directly from a tap so phones allow the sound
-// Main: /music.mp3 (Instagram/WhatsApp in-app browser e-o chole). mp3 na chollei tobe YouTube fallback.
 const audio = typeof Audio !== 'undefined' ? Object.assign(new Audio('/music.mp3'), {loop: true, preload: 'auto', volume: .7}) : null;
-let useYT = false;
+// Must be called directly from a tap handler, otherwise phones block the sound.
+// The mp3 also works inside in-app browsers (Instagram, WhatsApp), where YouTube embeds often do not.
 function playMusic(on) {
   ytWanted = on;
   if (!on) { audio?.pause(); if (ytReady) yt.pauseVideo(); return; }
-  const fallback = () => { useYT = true; loadYouTube(); if (ytReady) yt.playVideo(); };
+  const fallback = () => { loadYouTube(); if (ytReady) yt.playVideo(); };
   if (!audio) return fallback();
   audio.play().catch(fallback);
 }
@@ -130,7 +141,7 @@ function playMusic(on) {
 function Music({on, setOn}) {
   const [failed, setFailed] = useState(false);
   useEffect(() => { const f = () => setFailed(true); window.addEventListener('yt-failed', f); return () => window.removeEventListener('yt-failed', f); }, []);
-  // soft chime melody only if YouTube could not play
+  // Last resort: a soft synthesized chime if YouTube fails as well
   useEffect(() => {
     if (!on || !failed) return;
     const ctx = new AudioContext(); let i = 0;
@@ -239,7 +250,6 @@ function Story() {
     <img className="final" loading="lazy" src="/pictures/story/forever.jpg" alt="Aina and Anan as bride and groom"/><p className="script fe">Forever Begins – Alhamdulillah</p>
     <button type="button" className="dua" onClick={dua}>Send your dua 🤲</button></div>
   {burst && <div className="burst" aria-hidden="true">{Array.from({length: 24}, (_, i) => <i key={i} style={{left: `${(i * 41) % 100}%`, animationDelay: `${(i % 8) * .09}s`}}>{i % 2 ? '🌸' : '🤍'}</i>)}</div>}
-
   </section>;
 }
 
@@ -294,7 +304,7 @@ function Venue() {
   </section>;
 }
 
-// ---------- Opening doors cover ----------
+// ---------- Opening doors cover (shown until the guest taps the seal) ----------
 const Lotus = ({style}) => <svg className="lotus" style={style} viewBox="0 0 100 150" aria-hidden="true">
   <path d="M50 70V150" stroke="#e6d3a3" strokeWidth="1.2" fill="none"/>
   <path d="M50 4C61 22 61 46 50 68C39 46 39 22 50 4Z" fill="#f6dce4" stroke="#c9a24f" strokeWidth="1.4"/>
@@ -343,12 +353,12 @@ function Cover({stage, onOpen, canvasRef, sealRef}) {
 function App() {
   const [stage, setStage] = useState(0), [music, setMusic] = useState(false), [zoom, setZoom] = useState(null);
   const dlg = useRef(), canvasRef = useRef(), sealRef = useRef(), stopConfetti = useRef(), timers = useRef([]);
-  // 0 closed, 1 seal tapped + confetti, 2 doors swing open, 3 cover fades away
+  // Cover stages: 0 closed, 1 seal tapped + confetti, 2 doors swing open, 3 cover removed
   useEffect(() => { document.documentElement.style.overflow = stage < 3 ? 'hidden' : ''; }, [stage]);
   useEffect(() => () => { timers.current.forEach(clearTimeout); stopConfetti.current?.(); }, []);
   function openInvite() {
     if (stage) return;
-    setStage(1); setMusic(true); playMusic(true); // music must start straight from the tap
+    setStage(1); setMusic(true); playMusic(true); // audio has to start inside the tap handler
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const r = sealRef.current.getBoundingClientRect();
       stopConfetti.current = confetti(canvasRef.current, r.left + r.width / 2, r.top + r.height / 2);
