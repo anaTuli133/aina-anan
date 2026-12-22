@@ -420,7 +420,7 @@ function App() {
       </section>
 
       <section id="rsvp" className="ref"><h2 className="script">RSVP</h2><p className="sub">Your presence and your dua will make our day complete.<br/>Please let us know if you can join us.</p><Rsvp/></section>
-      <footer><img className="foot-art" loading="lazy" src="/pictures/couple-footer.jpg" alt=""/><Mono/><p>03 . 01 . 2027, with love and gratitude</p></footer>
+      <footer><img className="foot-art" loading="lazy" src="/pictures/couple-footer.jpg" alt=""/><Mono/><p>03 . 01 . 2027, with love and gratitude</p><p>Made with lots of love by Anamika ❤️</p></footer>
     </main>
 
     <dialog ref={dlg} onClose={() => setZoom(null)} onClick={e => e.target === dlg.current && setZoom(null)}
